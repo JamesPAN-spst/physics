@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch.3 — Théorème de Gauss</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" async></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e14;--card:#111820;--card2:#151d28;--border:#1e2a3a;
+  --text:#c8d6e5;--text-dim:#6b7d93;--heading:#e2e8f0;
+  --accent:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;
+  --radius:14px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:.82rem;margin-bottom:20px;transition:color .2s}
+.back:hover{color:var(--accent)}
+h1{font-size:1.6rem;font-weight:700;color:var(--heading);margin-bottom:8px}
+.subtitle{color:var(--text-dim);font-size:.85rem;margin-bottom:32px}
+h2{font-size:1.2rem;font-weight:600;color:var(--heading);margin:36px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:1rem;font-weight:600;color:var(--accent);margin:24px 0 12px}
+p,li{font-size:.88rem;line-height:1.75;margin-bottom:10px}
+ul,ol{padding-left:20px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0}
+.card.tip{border-left:3px solid var(--green)}
+.card.warn{border-left:3px solid var(--amber)}
+.card.danger{border-left:3px solid var(--red)}
+.card.beyond{border-left:3px solid #8b5cf6;background:rgba(139,92,246,.05)}
+.card-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.card.tip .card-label{color:var(--green)}
+.card.warn .card-label{color:var(--amber)}
+.card.danger .card-label{color:var(--red)}
+.card.beyond .card-label{color:#8b5cf6}
+.formula-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:14px 0;text-align:center;font-size:1.05rem}
+.outline{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:32px}
+.outline h3{margin-top:0;color:var(--heading)}
+.outline ul{list-style:none;padding:0}
+.outline li{padding:6px 0;border-bottom:1px solid rgba(30,42,58,.5)}
+.outline li:last-child{border:none}
+.outline a{color:var(--accent);text-decoration:none;font-size:.85rem}
+.outline a:hover{text-decoration:underline}
+/* Floating bookmark */
+.fab{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;
+  border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(59,130,246,.3);z-index:1000;transition:transform .2s}
+.fab:hover{transform:scale(1.1)}
+.bookmark-panel{position:fixed;bottom:80px;right:24px;width:280px;max-height:60vh;overflow-y:auto;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;z-index:999;
+  display:none;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.bookmark-panel.open{display:block}
+.bookmark-panel a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;font-size:.8rem;border-radius:8px;margin-bottom:2px;transition:background .2s}
+.bookmark-panel a:hover,.bookmark-panel a.active{background:rgba(59,130,246,.12);color:var(--accent)}
+.bookmark-panel .bp-title{font-size:.7rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+/* Exercise specific */
+.question-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0;position:relative}
+.question-block .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.question-block .q-num{font-size:.78rem;font-weight:600;color:var(--accent)}
+.badge{font-size:.65rem;padding:2px 8px;border-radius:99px;font-weight:500}
+.badge-easy{background:rgba(34,197,94,.12);color:var(--green)}
+.badge-medium{background:rgba(245,158,11,.12);color:var(--amber)}
+.badge-hard{background:rgba(239,68,68,.12);color:var(--red)}
+.badge-trap{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.q-badges{display:flex;gap:6px}
+.options{margin:12px 0}
+.option{display:block;padding:10px 14px;margin:6px 0;border:1px solid var(--border);border-radius:10px;cursor:pointer;
+  font-size:.85rem;transition:all .2s;background:var(--card2)}
+.option:hover{border-color:var(--accent);background:rgba(59,130,246,.05)}
+.option.selected{border-color:var(--accent);background:rgba(59,130,246,.1)}
+.option.correct{border-color:var(--green);background:rgba(34,197,94,.1);color:var(--green)}
+.option.wrong{border-color:var(--red);background:rgba(239,68,68,.08);color:var(--red)}
+.option.show-correct{border-color:var(--green);background:rgba(34,197,94,.06)}
+.q-input{width:100%;padding:10px 14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.85rem;margin:8px 0}
+.q-input:focus{outline:none;border-color:var(--accent)}
+.q-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.q-btn{padding:7px 16px;border-radius:8px;border:none;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s}
+.q-btn-check{background:var(--accent);color:#fff}.q-btn-check:hover{background:#2563eb}
+.q-btn-reset{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.15)}.q-btn-reset:hover{background:rgba(239,68,68,.18)}
+.q-btn-explain{background:rgba(139,92,246,.1);color:#a78bfa;border:1px solid rgba(139,92,246,.15)}.q-btn-explain:hover{background:rgba(139,92,246,.18)}
+.explanation{display:none;margin-top:12px;padding:14px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.15);border-radius:10px;font-size:.83rem;line-height:1.6}
+.explanation.visible{display:block}
+.feedback{margin-top:8px;font-size:.82rem;font-weight:500}
+.feedback.ok{color:var(--green)}.feedback.nok{color:var(--red)}
+.error-badge{position:absolute;top:12px;right:16px;font-size:.68rem;color:var(--red);background:rgba(239,68,68,.1);padding:2px 8px;border-radius:99px}
+.stats-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 24px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.stats-bar .stat{text-align:center}.stats-bar .stat .v{font-size:1.3rem;font-weight:700;color:var(--heading)}.stats-bar .stat .l{font-size:.7rem;color:var(--text-dim)}
+.filter-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:99px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text-dim);transition:all .2s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.08)}
+</style>
+</head>
+<body>
+
+<div class="container">
+<a href="index.html" class="back">← Retour au tableau de bord</a>
+<h1>Chapitre 3 : Théorème de Gauss et Flux du Champ Électrique</h1>
+<div class="subtitle">Flux · Théorème de Gauss · Symétrie sphérique · Symétrie cylindrique</div>
+
+<div class="outline">
+<h3>📋 Plan du chapitre</h3>
+<ul>
+<li><a href="#sec1">1. Notion de flux</a></li>
+<li><a href="#sec2">2. Théorème de Gauss</a></li>
+<li><a href="#sec3">3. Méthodologie d'application</a></li>
+<li><a href="#sec4">4. Symétrie sphérique</a></li>
+<li><a href="#sec5">5. Symétrie cylindrique</a></li>
+<li><a href="#sec6">6. Types de problèmes clés</a></li>
+<li><a href="#sec7">7. Sphère lacunaire (superposition)</a></li>
+<li><a href="#sec8">8. Au-delà du cours</a></li>
+</ul>
+</div>
+
+<h2 id="sec1">1. Notion de flux</h2>
+<p>Le flux du champ $\vec{E}$ à travers une surface $d\vec{A}$ :</p>
+<div class="formula-box">
+$$d\Phi = \vec{E} \cdot d\vec{A} = E\,dA\cos\varphi$$
+</div>
+<p>$\varphi$ = angle entre $\vec{E}$ et la normale $\hat{n}$ à la surface. Flux maximal si parallèles, nul si orthogonaux.</p>
+<p>Pour une surface fermée : $\Phi_E = \oint_S \vec{E} \cdot d\vec{A}$. Convention : $d\vec{A}$ pointe vers l'<strong>extérieur</strong>. Flux sortant > 0, entrant < 0.</p>
+
+<h2 id="sec2">2. Théorème de Gauss</h2>
+<div class="formula-box">
+$$\Phi_E = \oint_S \vec{E} \cdot d\vec{A} = \frac{Q_{\text{enc}}}{\varepsilon_0}$$
+</div>
+<p>$Q_{\text{enc}}$ = charge totale à l'intérieur de la surface de Gauss. Les charges extérieures ne contribuent pas au flux net (flux entrant = flux sortant).</p>
+
+<div class="card tip">
+<div class="card-label">Clé conceptuelle</div>
+<p>Le flux est indépendant de la <strong>forme</strong> et de la <strong>taille</strong> de la surface, il ne dépend que de $Q_{\text{enc}}$. C'est parce que $E \propto 1/r^2$ et $A \propto r^2$ se compensent exactement.</p>
+</div>
+
+<div class="card danger">
+<div class="card-label">Piège fondamental</div>
+<p>Gauss permet de <strong>calculer E</strong> UNIQUEMENT si la distribution a une symétrie suffisante pour que $E$ soit constant sur la surface de Gauss. Sinon, le théorème est vrai mais inutile pour trouver $\vec{E}$.</p>
+</div>
+
+<h2 id="sec3">3. Méthodologie d'application</h2>
+<p>5 étapes :</p>
+<p>① Identifier la symétrie (sphérique, cylindrique, planaire)<br>
+② Déterminer la direction de $\vec{E}$ et choisir la surface de Gauss adaptée<br>
+③ Diviser l'espace en régions<br>
+④ Calculer $Q_{\text{enc}}$ pour chaque région<br>
+⑤ Calculer le flux et égaler à $Q_{\text{enc}}/\varepsilon_0$</p>
+
+<div class="card">
+<p><strong>Symétrie → Surface de Gauss</strong></p>
+<p>Sphérique (sphère, couronne) → sphère concentrique<br>
+Cylindrique (fil, cylindre) → cylindre coaxial<br>
+Planaire (plan infini) → pastille (cylindre perpendiculaire au plan)</p>
+</div>
+
+<h2 id="sec4">4. Symétrie sphérique</h2>
+<p>Distribution invariante par rotation autour d'un point → $\vec{E}(M) = E_r(r)\vec{u}_r$.</p>
+<p>Surface de Gauss = sphère de rayon $r$. Flux = $E_r \times 4\pi r^2$.</p>
+
+<h3>Exemple : sphère creuse chargée en surface ($\sigma$, rayon $R_A$)</h3>
+<p>$r < R_A$ : $Q_{\text{enc}} = 0$ → $\vec{E} = \vec{0}$<br>
+$r > R_A$ : $Q_{\text{enc}} = 4\pi R_A^2 \sigma$ → $E = \frac{\sigma R_A^2}{\varepsilon_0 r^2} = \frac{Q}{4\pi\varepsilon_0 r^2}$ (comme une charge ponctuelle)</p>
+
+<h2 id="sec5">5. Symétrie cylindrique</h2>
+<p>Invariance par translation + rotation autour d'un axe → $\vec{E}(M) = E_\rho(\rho)\vec{u}_\rho$.</p>
+<p>Surface de Gauss = cylindre coaxial (rayon $r$, hauteur $h$). Le flux traverse uniquement la surface latérale : $\Phi = E \times 2\pi r h$.</p>
+
+<h3>Exemple : fil infini (densité linéique $\lambda$)</h3>
+<div class="formula-box">
+$$E(2\pi r h) = \frac{\lambda h}{\varepsilon_0} \quad \Rightarrow \quad \vec{E} = \frac{\lambda}{2\pi\varepsilon_0 r} \vec{u}_\rho$$
+</div>
+
+<div class="card warn">
+<div class="card-label">Pourquoi les bases ne contribuent pas</div>
+<p>Sur les bases du cylindre, $\vec{E} \perp d\vec{A}$ (le champ est radial, la normale aux bases est $\pm\vec{u}_z$) → $\vec{E} \cdot d\vec{A} = 0$.</p>
+</div>
+
+<h2 id="sec6">6. Types de problèmes clés</h2>
+<h3>Type A : Cylindres coaxiaux (TD3 Q1)</h3>
+<p>Cylindre intérieur ($R_1$) avec $\rho(r) = \rho_0(r/R_1)^2$, cylindre extérieur ($R_2$) avec $\sigma$ surfacique. Quatre régions à traiter séparément.</p>
+
+<h3>Type B : Sphères concentriques (TD3 Q2)</h3>
+<p>Sphère intérieure avec $\rho(r) = \rho_0(r/R_1)^3$, sphère extérieure avec $\sigma$. Même structure en 4 régions.</p>
+
+<h3>Type C : Modèle atomique (TD3 Q4)</h3>
+<p>$\rho(r) = A/r^n$ pour $r \geq a$. Calculer $Q$, condition sur $n$, neutralité → trouver $A$, puis $\vec{E}$ par Gauss et loi locale ($\text{div}\vec{E} = \rho/\varepsilon_0$).</p>
+
+<h2 id="sec7">7. Sphère lacunaire (TD3 Q3)</h2>
+<p>Sphère pleine $\rho$, rayon $R$, cavité sphérique $R/2$ centrée en $(R/2,0,0)$.</p>
+<p><strong>Astuce</strong> : superposition ! Sphère lacunaire = sphère pleine + sphère de charge $-\rho$ dans la cavité.</p>
+<div class="formula-box">
+$$\vec{E}_{\text{lacunaire}} = \vec{E}_{\text{pleine}}(\vec{r}) + \vec{E}_{\text{cavité}}(\vec{r}-\vec{d})$$
+</div>
+<p>où $\vec{d} = (R/2, 0, 0)$. Résultat remarquable : le champ est <strong>uniforme</strong> à l'intérieur de la cavité !</p>
+<div class="formula-box">
+$$\vec{E}_{\text{cavité}} = \frac{\rho}{6\varepsilon_0}\vec{d} = \frac{\rho R}{12\varepsilon_0}\vec{u}_x$$
+</div>
+
+<h2 id="sec8">8. Au-delà du cours</h2>
+<div class="card beyond">
+<div class="card-label">Hors programme</div>
+<p><strong>Forme locale (différentielle) du théorème de Gauss</strong> : $\text{div}\vec{E} = \nabla \cdot \vec{E} = \frac{\rho}{\varepsilon_0}$. C'est la première équation de Maxwell (cas statique). Le passage intégral → local se fait par le théorème de Green-Ostrogradski.</p>
+<p><strong>Théorème de l'angle solide</strong> : le flux à travers un élément de surface quelconque est proportionnel à l'angle solide sous-tendu. C'est la démonstration rigoureuse que le flux ne dépend pas de la forme de la surface.</p>
+<p><strong>Analogie gravitationnelle</strong> : le théorème de Gauss existe aussi en gravitation ($\oint \vec{g} \cdot d\vec{A} = -4\pi G M_{\text{enc}}$). Newton l'a utilisé implicitement pour montrer que les sphères homogènes se comportent comme des masses ponctuelles.</p>
+</div>
+
+</div>
+
+<button class="fab" onclick="toggleBookmarks()" title="Navigation rapide">☰</button>
+<div class="bookmark-panel" id="bookmarkPanel"></div>
+<script>
+function toggleBookmarks(){document.getElementById('bookmarkPanel').classList.toggle('open')}
+document.addEventListener('click',e=>{const p=document.getElementById('bookmarkPanel');const f=document.querySelector('.fab');
+if(!p.contains(e.target)&&!f.contains(e.target))p.classList.remove('open')});
+// Build bookmark list
+const headings=document.querySelectorAll('h2[id],h3[id]');const bp=document.getElementById('bookmarkPanel');
+bp.innerHTML='<div class="bp-title">Navigation rapide</div>';
+headings.forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;
+a.style.paddingLeft=h.tagName==='H3'?'24px':'12px';
+a.addEventListener('click',()=>bp.classList.remove('open'));bp.appendChild(a)});
+// Scroll spy
+function updateSpy(){const scroll=window.scrollY+100;let current='';
+headings.forEach(h=>{if(h.offsetTop<=scroll)current=h.id});
+bp.querySelectorAll('a').forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)});}
+window.addEventListener('scroll',updateSpy);updateSpy();
+</script>
+</body></html>

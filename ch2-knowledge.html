@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch.2 — Champ Électrique et Distributions</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" async></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e14;--card:#111820;--card2:#151d28;--border:#1e2a3a;
+  --text:#c8d6e5;--text-dim:#6b7d93;--heading:#e2e8f0;
+  --accent:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;
+  --radius:14px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:.82rem;margin-bottom:20px;transition:color .2s}
+.back:hover{color:var(--accent)}
+h1{font-size:1.6rem;font-weight:700;color:var(--heading);margin-bottom:8px}
+.subtitle{color:var(--text-dim);font-size:.85rem;margin-bottom:32px}
+h2{font-size:1.2rem;font-weight:600;color:var(--heading);margin:36px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:1rem;font-weight:600;color:var(--accent);margin:24px 0 12px}
+p,li{font-size:.88rem;line-height:1.75;margin-bottom:10px}
+ul,ol{padding-left:20px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0}
+.card.tip{border-left:3px solid var(--green)}
+.card.warn{border-left:3px solid var(--amber)}
+.card.danger{border-left:3px solid var(--red)}
+.card.beyond{border-left:3px solid #8b5cf6;background:rgba(139,92,246,.05)}
+.card-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.card.tip .card-label{color:var(--green)}
+.card.warn .card-label{color:var(--amber)}
+.card.danger .card-label{color:var(--red)}
+.card.beyond .card-label{color:#8b5cf6}
+.formula-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:14px 0;text-align:center;font-size:1.05rem}
+.outline{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:32px}
+.outline h3{margin-top:0;color:var(--heading)}
+.outline ul{list-style:none;padding:0}
+.outline li{padding:6px 0;border-bottom:1px solid rgba(30,42,58,.5)}
+.outline li:last-child{border:none}
+.outline a{color:var(--accent);text-decoration:none;font-size:.85rem}
+.outline a:hover{text-decoration:underline}
+/* Floating bookmark */
+.fab{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;
+  border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(59,130,246,.3);z-index:1000;transition:transform .2s}
+.fab:hover{transform:scale(1.1)}
+.bookmark-panel{position:fixed;bottom:80px;right:24px;width:280px;max-height:60vh;overflow-y:auto;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;z-index:999;
+  display:none;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.bookmark-panel.open{display:block}
+.bookmark-panel a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;font-size:.8rem;border-radius:8px;margin-bottom:2px;transition:background .2s}
+.bookmark-panel a:hover,.bookmark-panel a.active{background:rgba(59,130,246,.12);color:var(--accent)}
+.bookmark-panel .bp-title{font-size:.7rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+/* Exercise specific */
+.question-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0;position:relative}
+.question-block .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.question-block .q-num{font-size:.78rem;font-weight:600;color:var(--accent)}
+.badge{font-size:.65rem;padding:2px 8px;border-radius:99px;font-weight:500}
+.badge-easy{background:rgba(34,197,94,.12);color:var(--green)}
+.badge-medium{background:rgba(245,158,11,.12);color:var(--amber)}
+.badge-hard{background:rgba(239,68,68,.12);color:var(--red)}
+.badge-trap{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.q-badges{display:flex;gap:6px}
+.options{margin:12px 0}
+.option{display:block;padding:10px 14px;margin:6px 0;border:1px solid var(--border);border-radius:10px;cursor:pointer;
+  font-size:.85rem;transition:all .2s;background:var(--card2)}
+.option:hover{border-color:var(--accent);background:rgba(59,130,246,.05)}
+.option.selected{border-color:var(--accent);background:rgba(59,130,246,.1)}
+.option.correct{border-color:var(--green);background:rgba(34,197,94,.1);color:var(--green)}
+.option.wrong{border-color:var(--red);background:rgba(239,68,68,.08);color:var(--red)}
+.option.show-correct{border-color:var(--green);background:rgba(34,197,94,.06)}
+.q-input{width:100%;padding:10px 14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.85rem;margin:8px 0}
+.q-input:focus{outline:none;border-color:var(--accent)}
+.q-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.q-btn{padding:7px 16px;border-radius:8px;border:none;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s}
+.q-btn-check{background:var(--accent);color:#fff}.q-btn-check:hover{background:#2563eb}
+.q-btn-reset{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.15)}.q-btn-reset:hover{background:rgba(239,68,68,.18)}
+.q-btn-explain{background:rgba(139,92,246,.1);color:#a78bfa;border:1px solid rgba(139,92,246,.15)}.q-btn-explain:hover{background:rgba(139,92,246,.18)}
+.explanation{display:none;margin-top:12px;padding:14px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.15);border-radius:10px;font-size:.83rem;line-height:1.6}
+.explanation.visible{display:block}
+.feedback{margin-top:8px;font-size:.82rem;font-weight:500}
+.feedback.ok{color:var(--green)}.feedback.nok{color:var(--red)}
+.error-badge{position:absolute;top:12px;right:16px;font-size:.68rem;color:var(--red);background:rgba(239,68,68,.1);padding:2px 8px;border-radius:99px}
+.stats-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 24px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.stats-bar .stat{text-align:center}.stats-bar .stat .v{font-size:1.3rem;font-weight:700;color:var(--heading)}.stats-bar .stat .l{font-size:.7rem;color:var(--text-dim)}
+.filter-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:99px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text-dim);transition:all .2s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.08)}
+</style>
+</head>
+<body>
+
+<div class="container">
+<a href="index.html" class="back">← Retour au tableau de bord</a>
+<h1>Chapitre 2 : Champ Électrique et Distributions de Charges</h1>
+<div class="subtitle">Champ E · Distributions continues · Expression intégrale · Symétries</div>
+
+<div class="outline">
+<h3>📋 Plan du chapitre</h3>
+<ul>
+<li><a href="#sec1">1. Champ scalaire et champ vectoriel</a></li>
+<li><a href="#sec2">2. Définition du champ électrique</a></li>
+<li><a href="#sec3">3. Lignes de champ</a></li>
+<li><a href="#sec4">4. Distributions continues de charges</a></li>
+<li><a href="#sec5">5. Expression intégrale du champ E</a></li>
+<li><a href="#sec6">6. Principe de Curie et symétries</a></li>
+<li><a href="#sec7">7. Types de problèmes clés</a></li>
+<li><a href="#sec8">8. Applications et hors-programme</a></li>
+</ul>
+</div>
+
+<h2 id="sec1">1. Champ scalaire et champ vectoriel</h2>
+<p><strong>Champ scalaire</strong> : $T(x,y,z) : \mathbb{R}^3 \to \mathbb{R}$. Exemples : température, pression. Une seule valeur par point.</p>
+<p><strong>Champ vectoriel</strong> : $\vec{F}(x,y,z) : \mathbb{R}^3 \to \mathbb{R}^3$. En chaque point, un vecteur avec module et direction. Exemples : vitesse d'un fluide, champ électrique.</p>
+
+<h2 id="sec2">2. Définition du champ électrique</h2>
+<p>Le champ électrique est la force par unité de charge test :</p>
+<div class="formula-box">
+$$\vec{E}(\vec{r}) = \frac{\vec{F}}{Q} = \frac{1}{4\pi\varepsilon_0} \frac{q}{r^2} \hat{r}$$
+</div>
+<p>Unité : N/C = V/m. Le champ est créé par la charge source $q$, indépendamment de la charge test $Q$.</p>
+
+<div class="card tip">
+<div class="card-label">Superposition</div>
+<p>Pour $n$ charges sources : $\vec{E}(\vec{r}) = \frac{1}{4\pi\varepsilon_0} \sum_{i=1}^n \frac{q_i}{|\vec{r}-\vec{r}_i|^2} \hat{u}_{\vec{r}-\vec{r}_i}$</p>
+</div>
+
+<h2 id="sec3">3. Lignes de champ</h2>
+<p>Courbes tangentes à $\vec{E}$ en tout point. Propriétés : partent des charges + et arrivent sur les charges −. Ne se croisent jamais. Densité de lignes ∝ intensité du champ.</p>
+
+<h2 id="sec4">4. Distributions continues de charges</h2>
+<h3 id="sec4a">A. Distribution linéique $\lambda$ [C/m]</h3>
+<p>Charges réparties le long d'un chemin $\mathscr{C}$ : $dq = \lambda \, dl'$, $q = \int_{\mathscr{C}} \lambda \, dl'$</p>
+<p>Exemple : cercle de rayon $R$ → $q = 2\pi R \lambda$</p>
+
+<h3 id="sec4b">B. Distribution surfacique $\sigma$ [C/m²]</h3>
+<p>Charges réparties sur une surface $\mathscr{S}$ : $dq = \sigma \, da'$, $q = \int_{\mathscr{S}} \sigma \, da'$</p>
+<p>Exemple : disque de rayon $R$ → $q = \pi R^2 \sigma$</p>
+
+<h3 id="sec4c">C. Distribution volumique $\rho$ [C/m³]</h3>
+<p>Charges réparties dans un volume $\mathscr{V}$ : $dq = \rho \, d\tau'$, $q = \int_{\mathscr{V}} \rho \, d\tau'$</p>
+<p>Exemple : sphère de rayon $R$ → $q = \frac{4}{3}\pi R^3 \rho$</p>
+
+<div class="card warn">
+<div class="card-label">Éléments infinitésimaux à connaître</div>
+<p><strong>Sphériques</strong> : $dl = R\,d\theta$, $da = R^2 \sin\theta\,d\theta\,d\varphi$, $d\tau = r^2 \sin\theta\,dr\,d\theta\,d\varphi$<br>
+<strong>Cylindriques</strong> : $dl = R\,d\varphi$, $da = r\,d\varphi\,dz$ (latérale), $d\tau = r\,dr\,d\varphi\,dz$<br>
+<strong>Polaires</strong> : $da = r\,dr\,d\varphi$</p>
+</div>
+
+<h2 id="sec5">5. Expression intégrale du champ E</h2>
+<div class="formula-box">
+$$\vec{E}(\vec{r}) = \frac{1}{4\pi\varepsilon_0} \int \frac{\rho(\vec{r}')}{|\vec{r}-\vec{r}'|^2} \hat{u} \, d\tau' \quad \text{(volumique)}$$
+</div>
+<p>Même forme pour linéique ($\lambda\,dl'$) et surfacique ($\sigma\,da'$).</p>
+
+<h2 id="sec6">6. Principe de Curie et symétries</h2>
+<p><strong>Principe de Curie</strong> : les symétries des causes (distribution de charges) se retrouvent dans les effets (champ $\vec{E}$).</p>
+
+<h3 id="sec6a">Plan de symétrie</h3>
+<p>Si la distribution est symétrique par rapport à un plan $\mathscr{P}$, et $M \in \mathscr{P}$ → $\vec{E}(M) \in \mathscr{P}$ (la composante perpendiculaire s'annule).</p>
+
+<h3 id="sec6b">Plan d'anti-symétrie</h3>
+<p>Si les charges changent de signe par réflexion, et $M \in \mathscr{P}$ → $\vec{E}(M) \perp \mathscr{P}$ (la composante parallèle s'annule).</p>
+
+<h3 id="sec6c">Invariance par translation</h3>
+<p>Distribution infinie selon $Oz$ → $\vec{E}$ indépendant de $z$, et $E_z = 0$ (plan perpendiculaire à $Oz$ est plan de symétrie).</p>
+
+<h3 id="sec6d">Invariance par rotation</h3>
+<p>Distribution invariante par rotation autour de $Oz$ → $\vec{E}$ indépendant de $\varphi$, et $E_\varphi = 0$. Sur l'axe : $\vec{E} = E_z(0,z)\vec{u}_z$.</p>
+
+<h2 id="sec7">7. Types de problèmes clés</h2>
+<h3>Type A : Champ sur l'axe d'un segment chargé (TD2 Q1)</h3>
+<p>Segment $[-L/2, L/2]$, point P sur l'axe OY. Par symétrie seule la composante $E_y$ subsiste. Résultat : $E_y = \frac{\lambda L}{4\pi\varepsilon_0 y\sqrt{y^2+(L/2)^2}}$. Limites : $y \gg L$ → charge ponctuelle ; $L \to \infty$ → $E = \frac{\lambda}{2\pi\varepsilon_0 y}$.</p>
+
+<h3>Type B : Champ sur l'axe d'un anneau (TD2 Q2)</h3>
+<p>Résultat : $\vec{E}(P) = \frac{\lambda R z}{2\varepsilon_0 (R^2+z^2)^{3/2}} \vec{u}_z$. Max à $z = R/\sqrt{2}$.</p>
+
+<h3>Type C : Champ sur l'axe d'un disque (TD2 Q3)</h3>
+<p>Résultat : $E_z = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{z}{\sqrt{z^2+R^2}}\right)$. Limite $z \to 0$ : $E = \frac{\sigma}{2\varepsilon_0}$ (plan infini).</p>
+
+<h2 id="sec8">8. Applications et hors-programme</h2>
+<div class="card beyond">
+<div class="card-label">Hors programme</div>
+<p><strong>Champ d'un fil infini par intégration directe</strong> : on montre $\vec{E} = \frac{\lambda}{2\pi\varepsilon_0 r}\vec{u}_r$ en posant $\tan\theta = z/x$ et en intégrant. Ce résultat sera retrouvé par Gauss au Ch.3.</p>
+<p><strong>Angle solide</strong> : le flux de $\vec{E}$ à travers une surface quelconque se ramène à un calcul d'angle solide, ce qui explique l'indépendance du flux vis-à-vis de la forme de la surface de Gauss.</p>
+</div>
+
+</div>
+
+<button class="fab" onclick="toggleBookmarks()" title="Navigation rapide">☰</button>
+<div class="bookmark-panel" id="bookmarkPanel"></div>
+<script>
+function toggleBookmarks(){document.getElementById('bookmarkPanel').classList.toggle('open')}
+document.addEventListener('click',e=>{const p=document.getElementById('bookmarkPanel');const f=document.querySelector('.fab');
+if(!p.contains(e.target)&&!f.contains(e.target))p.classList.remove('open')});
+// Build bookmark list
+const headings=document.querySelectorAll('h2[id],h3[id]');const bp=document.getElementById('bookmarkPanel');
+bp.innerHTML='<div class="bp-title">Navigation rapide</div>';
+headings.forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;
+a.style.paddingLeft=h.tagName==='H3'?'24px':'12px';
+a.addEventListener('click',()=>bp.classList.remove('open'));bp.appendChild(a)});
+// Scroll spy
+function updateSpy(){const scroll=window.scrollY+100;let current='';
+headings.forEach(h=>{if(h.offsetTop<=scroll)current=h.id});
+bp.querySelectorAll('a').forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)});}
+window.addEventListener('scroll',updateSpy);updateSpy();
+</script>
+</body></html>

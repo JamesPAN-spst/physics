@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch.3 — Exercices Gauss</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" async></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e14;--card:#111820;--card2:#151d28;--border:#1e2a3a;
+  --text:#c8d6e5;--text-dim:#6b7d93;--heading:#e2e8f0;
+  --accent:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;
+  --radius:14px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:.82rem;margin-bottom:20px;transition:color .2s}
+.back:hover{color:var(--accent)}
+h1{font-size:1.6rem;font-weight:700;color:var(--heading);margin-bottom:8px}
+.subtitle{color:var(--text-dim);font-size:.85rem;margin-bottom:32px}
+h2{font-size:1.2rem;font-weight:600;color:var(--heading);margin:36px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:1rem;font-weight:600;color:var(--accent);margin:24px 0 12px}
+p,li{font-size:.88rem;line-height:1.75;margin-bottom:10px}
+ul,ol{padding-left:20px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0}
+.card.tip{border-left:3px solid var(--green)}
+.card.warn{border-left:3px solid var(--amber)}
+.card.danger{border-left:3px solid var(--red)}
+.card.beyond{border-left:3px solid #8b5cf6;background:rgba(139,92,246,.05)}
+.card-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.card.tip .card-label{color:var(--green)}
+.card.warn .card-label{color:var(--amber)}
+.card.danger .card-label{color:var(--red)}
+.card.beyond .card-label{color:#8b5cf6}
+.formula-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:14px 0;text-align:center;font-size:1.05rem}
+.outline{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:32px}
+.outline h3{margin-top:0;color:var(--heading)}
+.outline ul{list-style:none;padding:0}
+.outline li{padding:6px 0;border-bottom:1px solid rgba(30,42,58,.5)}
+.outline li:last-child{border:none}
+.outline a{color:var(--accent);text-decoration:none;font-size:.85rem}
+.outline a:hover{text-decoration:underline}
+/* Floating bookmark */
+.fab{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;
+  border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(59,130,246,.3);z-index:1000;transition:transform .2s}
+.fab:hover{transform:scale(1.1)}
+.bookmark-panel{position:fixed;bottom:80px;right:24px;width:280px;max-height:60vh;overflow-y:auto;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;z-index:999;
+  display:none;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.bookmark-panel.open{display:block}
+.bookmark-panel a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;font-size:.8rem;border-radius:8px;margin-bottom:2px;transition:background .2s}
+.bookmark-panel a:hover,.bookmark-panel a.active{background:rgba(59,130,246,.12);color:var(--accent)}
+.bookmark-panel .bp-title{font-size:.7rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+/* Exercise specific */
+.question-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0;position:relative}
+.question-block .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.question-block .q-num{font-size:.78rem;font-weight:600;color:var(--accent)}
+.badge{font-size:.65rem;padding:2px 8px;border-radius:99px;font-weight:500}
+.badge-easy{background:rgba(34,197,94,.12);color:var(--green)}
+.badge-medium{background:rgba(245,158,11,.12);color:var(--amber)}
+.badge-hard{background:rgba(239,68,68,.12);color:var(--red)}
+.badge-trap{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.q-badges{display:flex;gap:6px}
+.options{margin:12px 0}
+.option{display:block;padding:10px 14px;margin:6px 0;border:1px solid var(--border);border-radius:10px;cursor:pointer;
+  font-size:.85rem;transition:all .2s;background:var(--card2)}
+.option:hover{border-color:var(--accent);background:rgba(59,130,246,.05)}
+.option.selected{border-color:var(--accent);background:rgba(59,130,246,.1)}
+.option.correct{border-color:var(--green);background:rgba(34,197,94,.1);color:var(--green)}
+.option.wrong{border-color:var(--red);background:rgba(239,68,68,.08);color:var(--red)}
+.option.show-correct{border-color:var(--green);background:rgba(34,197,94,.06)}
+.q-input{width:100%;padding:10px 14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.85rem;margin:8px 0}
+.q-input:focus{outline:none;border-color:var(--accent)}
+.q-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.q-btn{padding:7px 16px;border-radius:8px;border:none;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s}
+.q-btn-check{background:var(--accent);color:#fff}.q-btn-check:hover{background:#2563eb}
+.q-btn-reset{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.15)}.q-btn-reset:hover{background:rgba(239,68,68,.18)}
+.q-btn-explain{background:rgba(139,92,246,.1);color:#a78bfa;border:1px solid rgba(139,92,246,.15)}.q-btn-explain:hover{background:rgba(139,92,246,.18)}
+.explanation{display:none;margin-top:12px;padding:14px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.15);border-radius:10px;font-size:.83rem;line-height:1.6}
+.explanation.visible{display:block}
+.feedback{margin-top:8px;font-size:.82rem;font-weight:500}
+.feedback.ok{color:var(--green)}.feedback.nok{color:var(--red)}
+.error-badge{position:absolute;top:12px;right:16px;font-size:.68rem;color:var(--red);background:rgba(239,68,68,.1);padding:2px 8px;border-radius:99px}
+.stats-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 24px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.stats-bar .stat{text-align:center}.stats-bar .stat .v{font-size:1.3rem;font-weight:700;color:var(--heading)}.stats-bar .stat .l{font-size:.7rem;color:var(--text-dim)}
+.filter-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:99px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text-dim);transition:all .2s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.08)}
+</style>
+</head>
+<body>
+
+<div class="container">
+<a href="index.html" class="back">← Retour au tableau de bord</a>
+<h1>Chapitre 3 : Exercices</h1>
+<div class="subtitle">Théorème de Gauss — 18 questions</div>
+<div class="stats-bar">
+  <div class="stat"><div class="v" id="sCorrect">0</div><div class="l">Correct</div></div>
+  <div class="stat"><div class="v" id="sTotal">0</div><div class="l">Répondus</div></div>
+  <div class="stat"><div class="v" id="sErrors">0</div><div class="l">Erreurs</div></div>
+  <div class="stat"><div class="v" id="sPct">0%</div><div class="l">Score</div></div>
+</div>
+<div class="filter-row">
+  <button class="filter-btn active" data-filter="all">Toutes</button>
+  <button class="filter-btn" data-filter="easy">Facile</button>
+  <button class="filter-btn" data-filter="medium">Moyen</button>
+  <button class="filter-btn" data-filter="hard">Difficile</button>
+  <button class="filter-btn" data-filter="wrong">❌ Erreurs</button>
+</div>
+<div id="questionsContainer"></div>
+</div>
+<script>
+const QUESTIONS = [{"id": "q1", "type": "mcq", "diff": "easy", "trap": false, "text": "Le flux $\\Phi$ du champ $\\vec{E}$ à travers une surface fermée entourant une charge $q > 0$ est :", "options": ["$q/\\varepsilon_0 > 0$", "$-q/\\varepsilon_0 < 0$", "$0$", "$q \\cdot \\varepsilon_0$"], "answer": 0, "explain": "Théorème de Gauss : $\\Phi = Q_{\\text{enc}}/\\varepsilon_0 = q/\\varepsilon_0 > 0$. Le flux est positif (sortant)."}, {"id": "q2", "type": "mcq", "diff": "easy", "trap": false, "text": "Une charge se trouve à l'extérieur d'une surface fermée. Le flux de $\\vec{E}$ à travers cette surface est :", "options": ["Positif", "Négatif", "Nul", "Dépend de la forme de la surface"], "answer": 2, "explain": "Toute ligne de champ qui entre dans la surface en ressort aussi → flux entrant et sortant se compensent exactement."}, {"id": "q3", "type": "mcq", "diff": "medium", "trap": false, "text": "Quelle surface de Gauss choisir pour un cylindre chargé infini ?", "options": ["Sphère concentrique", "Cylindre coaxial", "Cube", "Plan infini"], "answer": 1, "explain": "Symétrie cylindrique → surface de Gauss = cylindre coaxial. $\\vec{E}$ est constant sur la surface latérale et perpendiculaire aux bases."}, {"id": "q4", "type": "mcq", "diff": "medium", "trap": true, "text": "Sphère creuse chargée en surface (rayon $R$). Le champ à l'intérieur ($r < R$) vaut :", "options": ["$\\frac{Q}{4\\pi\\varepsilon_0 r^2}$", "$\\frac{Q}{4\\pi\\varepsilon_0 R^2}$", "$0$", "$\\frac{Qr}{4\\pi\\varepsilon_0 R^3}$"], "answer": 2, "explain": "$Q_{\\text{enc}} = 0$ pour $r < R$ (toute la charge est sur la surface) → $\\vec{E} = \\vec{0}$. C'est le théorème de la coquille."}, {"id": "q5", "type": "mcq", "diff": "medium", "trap": false, "text": "Sphère pleine uniformément chargée (rayon $R$, densité $\\rho$). Pour $r < R$, $E(r) \\propto$ :", "options": ["$1/r^2$", "$r$", "$r^2$", "constant"], "answer": 1, "explain": "$Q_{\\text{enc}} = \\rho \\frac{4}{3}\\pi r^3$. Gauss : $E \\cdot 4\\pi r^2 = \\rho \\frac{4}{3}\\pi r^3 / \\varepsilon_0$ → $E = \\frac{\\rho r}{3\\varepsilon_0} \\propto r$."}, {"id": "q6", "type": "mcq", "diff": "hard", "trap": false, "text": "Cylindre de rayon $R_1$, $\\rho(r) = \\rho_0(r/R_1)^2$. La charge enfermée dans un cylindre de Gauss de rayon $r < R_1$ et hauteur $h$ vaut :", "options": ["$\\frac{\\pi\\rho_0 h r^4}{2R_1^2}$", "$\\frac{2\\pi\\rho_0 h r^4}{R_1^2}$", "$\\frac{\\pi\\rho_0 h r^4}{R_1^2}$", "$\\frac{2\\pi\\rho_0 h r^3}{3R_1^2}$"], "answer": 0, "explain": "$Q = \\int_0^r \\rho_0(r'/R_1)^2 \\cdot 2\\pi r' h\\,dr' = \\frac{2\\pi\\rho_0 h}{R_1^2}\\int_0^r r'^3\\,dr' = \\frac{2\\pi\\rho_0 h}{R_1^2} \\cdot \\frac{r^4}{4} = \\frac{\\pi\\rho_0 h r^4}{2R_1^2}$."}, {"id": "q7", "type": "tf", "diff": "easy", "trap": false, "text": "Le théorème de Gauss est toujours vrai, mais n'est utile pour calculer $\\vec{E}$ que si la distribution a des symétries suffisantes.", "answer": true, "explain": "Le théorème est une propriété du champ $1/r^2$, toujours valide. Mais pour extraire $E$ de l'intégrale, il faut que $E$ soit constant sur la surface de Gauss, ce qui nécessite des symétries."}, {"id": "q8", "type": "mcq", "diff": "hard", "trap": true, "text": "Sphère lacunaire : sphère pleine ($\\rho$, rayon $R$) avec cavité sphérique ($R/2$, centrée en $(R/2,0,0)$). Le champ dans la cavité est :", "options": ["Nul", "Uniforme, selon $\\vec{u}_x$", "Radial, en $1/r^2$", "Variable, sans expression simple"], "answer": 1, "explain": "Par superposition (sphère pleine + sphère de charge $-\\rho$), on obtient $\\vec{E} = \\frac{\\rho}{6\\varepsilon_0}(R/2)\\vec{u}_x = \\frac{\\rho R}{12\\varepsilon_0}\\vec{u}_x$. Résultat remarquable : le champ est uniforme dans la cavité !"}, {"id": "q9", "type": "mcq", "diff": "medium", "trap": false, "text": "Le flux de $\\vec{E}$ à travers la surface latérale d'un cylindre de Gauss (rayon $r$, hauteur $h$) vaut :", "options": ["$E \\cdot 4\\pi r^2$", "$E \\cdot 2\\pi r h$", "$E \\cdot \\pi r^2$", "$E \\cdot 2\\pi r^2$"], "answer": 1, "explain": "Surface latérale d'un cylindre : $A_{\\text{lat}} = 2\\pi r h$. $\\vec{E}$ et $d\\vec{A}$ sont parallèles sur cette surface → $\\Phi = E \\cdot 2\\pi r h$."}, {"id": "q10", "type": "mcq", "diff": "medium", "trap": false, "text": "Sphères concentriques, $\\rho(r) = \\rho_0(r/R_1)^3$ pour $r < R_1$. Le champ pour $r < R_1$ vaut :", "options": ["$\\frac{\\rho_0 r^3}{6\\varepsilon_0 R_1^3}$", "$\\frac{\\rho_0 r^4}{7\\varepsilon_0 R_1^3}$", "$\\frac{\\rho_0 r}{3\\varepsilon_0}$", "$\\frac{\\rho_0 r^3}{7\\varepsilon_0 R_1^3}$"], "answer": 0, "explain": "$Q_{\\text{enc}} = \\int_0^r \\rho_0(r'/R_1)^3 4\\pi r'^2\\,dr' = \\frac{4\\pi\\rho_0}{R_1^3}\\frac{r^6}{6}$. Gauss : $E \\cdot 4\\pi r^2 = Q_{\\text{enc}}/\\varepsilon_0$ → $E = \\frac{\\rho_0 r^3}{6\\varepsilon_0 R_1^3}$."}, {"id": "q11", "type": "mcq", "diff": "easy", "trap": false, "text": "Le flux est maximal quand $\\vec{E}$ et $d\\vec{A}$ sont :", "options": ["Perpendiculaires", "Parallèles", "Anti-parallèles", "À 45°"], "answer": 1, "explain": "$d\\Phi = E\\,dA\\cos\\varphi$. Maximum quand $\\varphi = 0$ (parallèles, $\\cos 0 = 1$). Anti-parallèle donne le flux minimal (le plus négatif)."}, {"id": "q12", "type": "mcq", "diff": "hard", "trap": false, "text": "Modèle atomique : $\\rho(r) = A/r^n$ pour $r \\geq a$, $\\rho = 0$ pour $r < a$. Pour que la charge totale soit finie, $n$ doit satisfaire :", "options": ["$n > 1$", "$n > 2$", "$n > 3$", "$n > 4$"], "answer": 2, "explain": "$Q = \\int_a^\\infty \\frac{A}{r^n} 4\\pi r^2\\,dr = 4\\pi A \\int_a^\\infty r^{2-n}\\,dr$. Convergence si $2-n < -1$, soit $n > 3$."}, {"id": "q13", "type": "tf", "diff": "medium", "trap": true, "text": "Pour une surface de Gauss cylindrique autour d'un fil chargé, le flux traverse aussi les bases du cylindre.", "answer": false, "explain": "Sur les bases, $\\vec{E}$ (radial) est perpendiculaire à $d\\vec{A}$ (dirigé selon $\\pm\\vec{u}_z$) → $\\vec{E} \\cdot d\\vec{A} = 0$. Seule la surface latérale contribue."}, {"id": "q14", "type": "mcq", "diff": "medium", "trap": false, "text": "Pour $r > R_2$ (extérieur de deux sphères concentriques), le champ se comporte comme :", "options": ["Proportionnel à $r$", "Proportionnel à $1/r$", "Proportionnel à $1/r^2$", "Nul"], "answer": 2, "explain": "Toute la charge est enfermée dans la surface de Gauss → $E = Q_{\\text{tot}}/(4\\pi\\varepsilon_0 r^2) \\propto 1/r^2$, comme une charge ponctuelle."}, {"id": "q15", "type": "mcq", "diff": "hard", "trap": true, "text": "Pour $R_1 < r < R_2$ (entre les deux cylindres), si la densité intérieure est $\\rho_0(r/R_1)^2$, le champ $E(r)$ est proportionnel à :", "options": ["$r^3$", "$1/r$", "$r^3/r = r^2$ ... non, $R_1^4/(r)$", "$R_1^{-2} r^3$"], "answer": 1, "explain": "Dans cette zone, $Q_{\\text{enc}}$ est fixe (= charge totale du cylindre intérieur, indépendante de $r$). Gauss : $E \\cdot 2\\pi r h = Q_{\\text{enc}}/\\varepsilon_0$ → $E \\propto 1/r$."}, {"id": "q16", "type": "mcq", "diff": "easy", "trap": false, "text": "L'élément de surface en coordonnées sphériques pour une sphère de rayon $r$ est :", "options": ["$r\\,d\\varphi\\,dz$", "$r^2\\sin\\theta\\,d\\theta\\,d\\varphi$", "$r\\,dr\\,d\\varphi$", "$r^2\\,d\\theta\\,d\\varphi$"], "answer": 1, "explain": "$d\\vec{A} = r^2\\sin\\theta\\,d\\theta\\,d\\varphi\\,\\vec{u}_r$ pour une sphère. L'aire totale : $\\int_0^\\pi\\int_0^{2\\pi} r^2\\sin\\theta\\,d\\theta\\,d\\varphi = 4\\pi r^2$."}, {"id": "q17", "type": "tf", "diff": "medium", "trap": false, "text": "La forme locale du théorème de Gauss est $\\nabla \\cdot \\vec{E} = \\rho/\\varepsilon_0$.", "answer": true, "explain": "C'est la première équation de Maxwell en électrostatique, obtenue en appliquant le théorème de Green-Ostrogradski."}, {"id": "q18", "type": "mcq", "diff": "hard", "trap": false, "text": "Atome neutre : noyau $q_{\\text{noyau}} = Z|q_e|$, cortège $\\rho = A/r^n$ pour $r \\geq a$. La constante $A$ vaut :", "options": ["$\\frac{Z|q_e|(n-3)}{4\\pi a^{3-n}}$", "$\\frac{-Z|q_e|(n-3)}{4\\pi a^{3-n}}$", "$\\frac{-Z|q_e|}{4\\pi a^{3-n}(n-3)}$", "$\\frac{Z|q_e|}{4\\pi(3-n)a^{3-n}}$"], "answer": 1, "explain": "Neutralité : $Q_{\\text{cortège}} = -Z|q_e|$. Or $Q = 4\\pi A \\cdot \\frac{a^{3-n}}{n-3}$ (intégration). Donc $A = \\frac{-Z|q_e|(n-3)}{4\\pi a^{3-n}}$."}];
+const CH_ID = 'ch3';
+
+const STORAGE_KEY = 'em_progress_' + CH_ID;
+function loadProgress() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) { return {}; } }
+function saveProgress(p) { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }
+function renderQuestions(filter) {
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  const progress = loadProgress();
+  let shown = 0;
+  QUESTIONS.forEach((q, idx) => {
+    const p = progress[q.id] || {};
+    if (filter === 'wrong' && !(p.errors > 0 && !p.correct)) return;
+    if (filter !== 'all' && filter !== 'wrong' && q.diff !== filter) return;
+    shown++;
+    const div = document.createElement('div');
+    div.className = 'question-block'; div.id = 'qblock-' + q.id;
+    const diffLabel = q.diff === 'easy' ? 'Facile' : q.diff === 'medium' ? 'Moyen' : 'Difficile';
+    const errorCount = p.errors || 0;
+    let badges = `<span class="badge badge-${q.diff}">${diffLabel}</span>`;
+    if (q.trap) badges += `<span class="badge badge-trap">⚠ Piège</span>`;
+    let content = '';
+    if (q.type === 'mcq') {
+      content = '<div class="options">' + q.options.map((o, i) => {
+        let cls = 'option';
+        if (p.answered) { if (i === q.answer) cls += ' correct show-correct'; else if (i === p.selected) cls += ' wrong'; }
+        return `<div class="${cls}" data-qid="${q.id}" data-oidx="${i}" onclick="selectOption(this,'${q.id}',${i})">${o}</div>`;
+      }).join('') + '</div>';
+    } else if (q.type === 'tf') {
+      content = '<div class="options">' + ['Vrai','Faux'].map((label, i) => {
+        const val = i === 0;
+        let cls = 'option';
+        if (p.answered) { if (val === q.answer) cls += ' correct show-correct'; else if (val === p.selected) cls += ' wrong'; }
+        return `<div class="${cls}" data-qid="${q.id}" data-oidx="${val}" onclick="selectTF(this,'${q.id}',${val})">${label}</div>`;
+      }).join('') + '</div>';
+    }
+    div.innerHTML = `
+      <div class="q-header"><div><span class="q-num">Q${idx+1}</span></div><div class="q-badges">${badges}</div></div>
+      ${errorCount > 0 ? `<div class="error-badge">↻ ${errorCount}</div>` : ''}
+      <p style="margin-bottom:12px">${q.text}</p>${content}
+      <div class="feedback" id="fb-${q.id}">${p.answered ? (p.correct ? '<span class="ok">✓ Correct</span>' : '<span class="nok">✗ Incorrect</span>') : ''}</div>
+      <div class="q-actions">
+        <button class="q-btn q-btn-check" onclick="checkAnswer('${q.id}')" ${p.answered ? 'disabled' : ''}>Vérifier</button>
+        <button class="q-btn q-btn-reset" onclick="resetQuestion('${q.id}')">Réinitialiser</button>
+        <button class="q-btn q-btn-explain" onclick="toggleExplain('${q.id}')">Explication</button>
+      </div>
+      <div class="explanation" id="exp-${q.id}">${q.explain}</div>`;
+    container.appendChild(div);
+  });
+  if (shown === 0) container.innerHTML = '<p style="text-align:center;color:var(--text-dim);padding:40px">Aucune question dans cette catégorie.</p>';
+  updateStats(); if (window.MathJax) MathJax.typeset();
+}
+let selections = {};
+function selectOption(el, qid, idx) { const p = loadProgress(); if (p[qid]?.answered) return; document.querySelectorAll(`[data-qid="${qid}"]`).forEach(o => o.classList.remove('selected')); el.classList.add('selected'); selections[qid] = idx; }
+function selectTF(el, qid, val) { const p = loadProgress(); if (p[qid]?.answered) return; document.querySelectorAll(`[data-qid="${qid}"]`).forEach(o => o.classList.remove('selected')); el.classList.add('selected'); selections[qid] = val; }
+function checkAnswer(qid) { if (selections[qid] === undefined) return; const q = QUESTIONS.find(x => x.id === qid); const progress = loadProgress(); const p = progress[qid] || { errors: 0 }; const isCorrect = selections[qid] === q.answer; p.answered = true; p.correct = isCorrect; p.selected = selections[qid]; if (!isCorrect) p.errors = (p.errors || 0) + 1; progress[qid] = p; saveProgress(progress); renderQuestions(currentFilter); }
+function resetQuestion(qid) { const progress = loadProgress(); delete progress[qid]; delete selections[qid]; saveProgress(progress); renderQuestions(currentFilter); }
+function toggleExplain(qid) { document.getElementById('exp-' + qid).classList.toggle('visible'); if (window.MathJax) MathJax.typeset(); }
+function updateStats() { const progress = loadProgress(); const answered = Object.keys(progress).filter(k => progress[k].answered).length; const correct = Object.keys(progress).filter(k => progress[k].correct).length; const errors = Object.values(progress).reduce((s,v) => s + (v.errors || 0), 0); document.getElementById('sCorrect').textContent = correct; document.getElementById('sTotal').textContent = answered; document.getElementById('sErrors').textContent = errors; document.getElementById('sPct').textContent = answered > 0 ? Math.round(correct/QUESTIONS.length*100)+'%' : '0%'; }
+let currentFilter = 'all';
+document.querySelectorAll('.filter-btn').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); currentFilter = btn.dataset.filter; renderQuestions(currentFilter); }); });
+renderQuestions('all');
+
+</script>
+
+<button class="fab" onclick="toggleBookmarks()" title="Navigation rapide">☰</button>
+<div class="bookmark-panel" id="bookmarkPanel"></div>
+<script>
+function toggleBookmarks(){document.getElementById('bookmarkPanel').classList.toggle('open')}
+document.addEventListener('click',e=>{const p=document.getElementById('bookmarkPanel');const f=document.querySelector('.fab');
+if(!p.contains(e.target)&&!f.contains(e.target))p.classList.remove('open')});
+// Build bookmark list
+const headings=document.querySelectorAll('h2[id],h3[id]');const bp=document.getElementById('bookmarkPanel');
+bp.innerHTML='<div class="bp-title">Navigation rapide</div>';
+headings.forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;
+a.style.paddingLeft=h.tagName==='H3'?'24px':'12px';
+a.addEventListener('click',()=>bp.classList.remove('open'));bp.appendChild(a)});
+// Scroll spy
+function updateSpy(){const scroll=window.scrollY+100;let current='';
+headings.forEach(h=>{if(h.offsetTop<=scroll)current=h.id});
+bp.querySelectorAll('a').forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)});}
+window.addEventListener('scroll',updateSpy);updateSpy();
+</script>
+</body></html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch.4 — Opérateurs Différentiels, Gauss Local, Stokes</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" async></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e14;--card:#111820;--card2:#151d28;--border:#1e2a3a;--text:#c8d6e5;--text-dim:#6b7d93;--heading:#e2e8f0;--accent:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--radius:14px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:.82rem;margin-bottom:20px;transition:color .2s}.back:hover{color:var(--accent)}
+h1{font-size:1.6rem;font-weight:700;color:var(--heading);margin-bottom:8px}
+.subtitle{color:var(--text-dim);font-size:.85rem;margin-bottom:32px}
+h2{font-size:1.2rem;font-weight:600;color:var(--heading);margin:36px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:1rem;font-weight:600;color:var(--accent);margin:24px 0 12px}
+p,li{font-size:.88rem;line-height:1.75;margin-bottom:10px}
+ul,ol{padding-left:20px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0}
+.card.tip{border-left:3px solid var(--green)}.card.warn{border-left:3px solid var(--amber)}.card.danger{border-left:3px solid var(--red)}.card.beyond{border-left:3px solid #8b5cf6;background:rgba(139,92,246,.05)}
+.card-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.card.tip .card-label{color:var(--green)}.card.warn .card-label{color:var(--amber)}.card.danger .card-label{color:var(--red)}.card.beyond .card-label{color:#8b5cf6}
+.formula-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:14px 0;text-align:center;font-size:1.05rem}
+.fab{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(59,130,246,.3);z-index:1000;transition:transform .2s}.fab:hover{transform:scale(1.1)}
+.bookmark-panel{position:fixed;bottom:80px;right:24px;width:280px;max-height:60vh;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;z-index:999;display:none;box-shadow:0 8px 32px rgba(0,0,0,.4)}.bookmark-panel.open{display:block}
+.bookmark-panel a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;font-size:.8rem;border-radius:8px;margin-bottom:2px;transition:background .2s}.bookmark-panel a:hover{background:rgba(59,130,246,.12);color:var(--accent)}
+.bookmark-panel .bp-title{font-size:.7rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="index.html" class="back">← Retour</a>
+<h1>Chapitre 4 — Opérateurs Différentiels</h1>
+<div class="subtitle">Gradient, Divergence, Rotationnel, Gauss Local & Stokes</div>
+
+<h2 id="s1">1. Le Gradient</h2>
+<h3>Définition</h3>
+<p>Le gradient est un opérateur différentiel qui agit sur une <strong>fonction scalaire</strong> et produit un <strong>vecteur</strong>.</p>
+<div class="formula-box">$$\vec{\nabla} f(x,y,z) = \frac{\partial f}{\partial x}\,\vec{u}_x + \frac{\partial f}{\partial y}\,\vec{u}_y + \frac{\partial f}{\partial z}\,\vec{u}_z$$</div>
+<p>En coordonnées sphériques :</p>
+<div class="formula-box">$$\vec{\nabla} f = \frac{\partial f}{\partial r}\,\hat{r} + \frac{1}{r}\frac{\partial f}{\partial \theta}\,\hat{\theta} + \frac{1}{r\sin\theta}\frac{\partial f}{\partial \varphi}\,\hat{\varphi}$$</div>
+
+<h3>Propriétés fondamentales</h3>
+<ul>
+<li>La différentielle : $df = \vec{\nabla}f \cdot \vec{dl}$</li>
+<li>Le gradient est <strong>orthogonal aux lignes de niveau</strong> ($df=0 \Rightarrow \vec{\nabla}f \perp \vec{dl}$)</li>
+<li>Il pointe dans la <strong>direction de plus grande variation</strong> (pente maximale)</li>
+<li>Sa norme est d'autant plus grande que les lignes de niveau sont resserrées</li>
+<li>La dérivée directionnelle : $\frac{df}{dl} = \|\vec{\nabla}f\|\cos\theta$</li>
+</ul>
+
+<div class="card tip">
+<div class="card-label">Application clé</div>
+<p>Le champ électrique dérive du potentiel : $\vec{E} = -\vec{\nabla}V$. C'est le lien fondamental gradient ↔ physique.</p>
+</div>
+
+<h2 id="s2">2. La Divergence</h2>
+<h3>Définition</h3>
+<div class="formula-box">$$\vec{\nabla} \cdot \vec{A} = \frac{\partial A_x}{\partial x} + \frac{\partial A_y}{\partial y} + \frac{\partial A_z}{\partial z}$$</div>
+<p>La divergence mesure le <strong>flux net par unité de volume</strong> sortant d'un élément infinitésimal :</p>
+<div class="formula-box">$$\vec{\nabla}\cdot\vec{A}(\vec{x}) = \lim_{\Delta V \to 0}\frac{\Phi}{\Delta V}$$</div>
+<ul>
+<li>$\vec{\nabla}\cdot\vec{V} > 0$ : chaque point est une <strong>source</strong> (plus de flux sortant qu'entrant)</li>
+<li>$\vec{\nabla}\cdot\vec{V} < 0$ : chaque point est un <strong>puits</strong> (plus de flux entrant que sortant)</li>
+<li>$\vec{\nabla}\cdot\vec{V} = 0$ : flux entrant = flux sortant (champ à flux conservatif)</li>
+</ul>
+
+<div class="card warn">
+<div class="card-label">Exemple concret</div>
+<p>$\vec{v}(x) = \frac{1}{2}x\,\vec{u}_x$ → $\vec{\nabla}\cdot\vec{v} = \frac{1}{2} > 0$ (source). Le champ $\vec{v} = 2\,\vec{u}_x + 2\,\vec{u}_y$ → $\vec{\nabla}\cdot\vec{v} = 0$ (ni source ni puits).</p>
+</div>
+
+<h2 id="s3">3. Forme locale du théorème de Gauss</h2>
+<p>On passe de la forme intégrale à la forme locale en réduisant le volume à un élément infinitésimal $dV = \delta^3$ :</p>
+<div class="formula-box">$$\oint_S \vec{E}\cdot d\vec{S} = \frac{1}{\varepsilon_0}\int_{V_s}\rho\,dV \quad\Longrightarrow\quad \boxed{\vec{\nabla}\cdot\vec{E} = \frac{\rho}{\varepsilon_0}}$$</div>
+<p>C'est la <strong>1ère équation de Maxwell</strong> de l'électrostatique (Maxwell-Gauss).</p>
+
+<div class="card tip">
+<div class="card-label">Démonstration — idée clé</div>
+<p>On calcule le flux à travers les 6 faces d'un cube infinitésimal $\delta^3$ centré en $(x_0,y_0,z_0)$. Par exemple, face supérieure (selon $+\vec{u}_z$) : $\Phi_{top} = E_z(x_0,y_0,z_0+\delta/2)\,\delta^2$. Face inférieure : $\Phi_{bot} = -E_z(x_0,y_0,z_0-\delta/2)\,\delta^2$. La somme donne $\frac{\partial E_z}{\partial z}\delta^3$ et on retrouve la divergence.</p>
+</div>
+
+<h2 id="s4">4. Le Rotationnel</h2>
+<h3>Définition</h3>
+<div class="formula-box">$$\vec{\nabla}\times\vec{A} = \begin{vmatrix}\vec{u}_x & \vec{u}_y & \vec{u}_z \\ \frac{\partial}{\partial x} & \frac{\partial}{\partial y} & \frac{\partial}{\partial z} \\ A_x & A_y & A_z\end{vmatrix}$$</div>
+<p>Le rotationnel mesure la <strong>tendance à tourner</strong> du champ de vecteur. Si $\vec{\nabla}\times\vec{v} \neq 0$, un objet placé dans le champ subit un couple de torsion.</p>
+
+<h3>Exemples importants</h3>
+<ul>
+<li>$\vec{v} = -y\,\vec{u}_x + x\,\vec{u}_y$ → $\vec{\nabla}\times\vec{v} = 2\,\vec{u}_z$ (rotation uniforme, rotationnel constant)</li>
+<li>$\vec{v} = y\,\vec{u}_x + x\,\vec{u}_y$ → $\vec{\nabla}\times\vec{v} = \vec{0}$ (champ <strong>irrotationnel</strong>, pas de rotation nette)</li>
+</ul>
+
+<h2 id="s5">5. Rotationnel du champ $\vec{E}$ — Théorème de Stokes</h2>
+<p>Pour une charge ponctuelle, $\vec{E}\cdot d\vec{l} = \frac{q}{4\pi\varepsilon_0 r^2}dr$. L'intégrale sur un chemin fermé donne :</p>
+<div class="formula-box">$$\oint \vec{E}\cdot d\vec{l} = 0 \quad\Longrightarrow\quad \boxed{\vec{\nabla}\times\vec{E} = \vec{0}}$$</div>
+<p>C'est la <strong>2ème équation de Maxwell</strong> de l'électrostatique. Le champ $\vec{E}$ est <strong>conservatif</strong> (irrotationnel).</p>
+
+<div class="card danger">
+<div class="card-label">Attention</div>
+<p>$\vec{\nabla}\times\vec{E} = \vec{0}$ n'est vrai qu'en <strong>électrostatique</strong> (charges immobiles). En régime variable, $\vec{\nabla}\times\vec{E} = -\frac{\partial\vec{B}}{\partial t}$ (loi de Faraday).</p>
+</div>
+
+<h2 id="s6">6. Théorème de Green-Ostrogradski</h2>
+<div class="formula-box">$$\int_V (\vec{\nabla}\cdot\vec{v})\,d\tau = \oint_S \vec{v}\cdot d\vec{a}$$</div>
+<p>L'intégrale d'une dérivée (divergence) dans un volume est égale à la valeur de la fonction (flux) à la frontière (surface fermée). C'est la généralisation 3D du théorème fondamental de l'analyse.</p>
+
+<h2 id="s7">7. Théorème de Stokes</h2>
+<div class="formula-box">$$\iint_S (\vec{\nabla}\times\vec{F})\cdot\hat{n}\,dS = \oint_C \vec{F}\cdot d\vec{r}$$</div>
+<p>L'intégrale de surface du rotationnel sur $S$ est égale à la circulation du champ le long du contour fermé $C$ bordant $S$.</p>
+
+<div class="card beyond">
+<div class="card-label">Vision unifiée</div>
+<p>Tous les théorèmes intégraux relient une dérivée intégrée sur un domaine à la valeur de la fonction sur la frontière : $\int_a^b f'dx = f(b)-f(a)$ (1D), Green-Stokes (2D), Green-Ostrogradski (3D).</p>
+</div>
+
+<h2 id="s8">8. Vérifier si un champ peut être $\vec{E}$</h2>
+<p>Un champ vectoriel $\vec{F}$ peut être un champ électrostatique ssi $\vec{\nabla}\times\vec{F} = \vec{0}$ (irrotationnel).</p>
+<div class="card warn">
+<div class="card-label">Méthode TD4</div>
+<p>Exercice 5 du TD : $\vec{E}_a = \frac{1}{4\pi\varepsilon_0}(xy\,\vec{u}_x+2yz\,\vec{u}_y+3xz\,\vec{u}_z)$ → calculer $\vec{\nabla}\times\vec{E}_a$. Si une composante est non nulle, ce n'est pas un champ E valide.</p>
+</div>
+
+</div>
+<button class="fab" onclick="document.querySelector('.bookmark-panel').classList.toggle('open')">☰</button>
+<div class="bookmark-panel">
+<div class="bp-title">Navigation</div>
+<a href="#s1">1. Gradient</a>
+<a href="#s2">2. Divergence</a>
+<a href="#s3">3. Gauss local</a>
+<a href="#s4">4. Rotationnel</a>
+<a href="#s5">5. Stokes & rot E</a>
+<a href="#s6">6. Green-Ostrogradski</a>
+<a href="#s7">7. Théorème de Stokes</a>
+<a href="#s8">8. Vérifier un champ E</a>
+</div>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch.5 — Le Potentiel Électrique</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" async></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e14;--card:#111820;--card2:#151d28;--border:#1e2a3a;--text:#c8d6e5;--text-dim:#6b7d93;--heading:#e2e8f0;--accent:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--radius:14px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:.82rem;margin-bottom:20px;transition:color .2s}.back:hover{color:var(--accent)}
+h1{font-size:1.6rem;font-weight:700;color:var(--heading);margin-bottom:8px}
+.subtitle{color:var(--text-dim);font-size:.85rem;margin-bottom:32px}
+h2{font-size:1.2rem;font-weight:600;color:var(--heading);margin:36px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:1rem;font-weight:600;color:var(--accent);margin:24px 0 12px}
+p,li{font-size:.88rem;line-height:1.75;margin-bottom:10px}
+ul,ol{padding-left:20px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0}
+.card.tip{border-left:3px solid var(--green)}.card.warn{border-left:3px solid var(--amber)}.card.danger{border-left:3px solid var(--red)}.card.beyond{border-left:3px solid #8b5cf6;background:rgba(139,92,246,.05)}
+.card-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.card.tip .card-label{color:var(--green)}.card.warn .card-label{color:var(--amber)}.card.danger .card-label{color:var(--red)}.card.beyond .card-label{color:#8b5cf6}
+.formula-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:14px 0;text-align:center;font-size:1.05rem}
+.fab{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(59,130,246,.3);z-index:1000;transition:transform .2s}.fab:hover{transform:scale(1.1)}
+.bookmark-panel{position:fixed;bottom:80px;right:24px;width:280px;max-height:60vh;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;z-index:999;display:none;box-shadow:0 8px 32px rgba(0,0,0,.4)}.bookmark-panel.open{display:block}
+.bookmark-panel a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;font-size:.8rem;border-radius:8px;margin-bottom:2px;transition:background .2s}.bookmark-panel a:hover{background:rgba(59,130,246,.12);color:var(--accent)}
+.bookmark-panel .bp-title{font-size:.7rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.82rem}
+th,td{padding:10px 14px;border:1px solid var(--border);text-align:center}
+th{background:var(--card2);color:var(--heading);font-weight:600}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="index.html" class="back">← Retour</a>
+<h1>Chapitre 5 — Le Potentiel Électrique</h1>
+<div class="subtitle">Potentiel, énergie potentielle, distributions continues, relation E = -∇V</div>
+
+<h2 id="s1">1. Analogie gravitationnelle</h2>
+<p>Le potentiel électrique est introduit par analogie avec la gravitation :</p>
+<table>
+<tr><th>Gravitation</th><th>Électrostatique</th></tr>
+<tr><td>Masse $m$</td><td>Charge $q$</td></tr>
+<tr><td>$\vec{F}_g = -G\frac{Mm}{r^2}\hat{r}$</td><td>$\vec{F}_e = k_e\frac{Qq}{r^2}\hat{r}$</td></tr>
+<tr><td>$\vec{g} = \vec{F}_g/m$</td><td>$\vec{E} = \vec{F}_e/q$</td></tr>
+<tr><td>$V_g = -GM/r$</td><td>$V = k_e Q/r$</td></tr>
+<tr><td>$|\Delta U_g| = mgd$</td><td>$|\Delta U| = qEd$</td></tr>
+</table>
+
+<h2 id="s2">2. Potentiel électrique</h2>
+<p>La différence de potentiel entre A et B est le travail par unité de charge fourni par un opérateur extérieur :</p>
+<div class="formula-box">$$\Delta V = V_B - V_A = -\int_A^B \vec{E}\cdot d\vec{s}$$</div>
+<p>Relations fondamentales :</p>
+<ul>
+<li>$\Delta V = W_{\text{ext}}/q_0$ (travail opérateur extérieur par unité de charge)</li>
+<li>$\Delta U = q_0 \Delta V$ (variation d'énergie potentielle)</li>
+<li>Unité : 1 volt = 1 joule/coulomb (1 V = 1 J/C)</li>
+<li>1 eV = $1{,}6 \times 10^{-19}$ J</li>
+</ul>
+
+<div class="card tip">
+<div class="card-label">Règle clé</div>
+<p>Les lignes de $\vec{E}$ pointent du potentiel haut vers le potentiel bas. Une charge $q > 0$ se déplace spontanément vers les potentiels décroissants.</p>
+</div>
+
+<h2 id="s3">3. Potentiel d'une charge ponctuelle</h2>
+<div class="formula-box">$$V(r) = \frac{1}{4\pi\varepsilon_0}\frac{Q}{r}$$</div>
+<p>Référence choisie : $V(\infty) = 0$. Les équipotentielles sont des sphères concentriques, $\vec{E} \perp$ équipotentielles.</p>
+
+<h2 id="s4">4. Superposition et énergie d'un système de charges</h2>
+<p>Pour $N$ charges ponctuelles :</p>
+<div class="formula-box">$$V(\vec{r}) = \frac{1}{4\pi\varepsilon_0}\sum_i \frac{q_i}{r_i}$$</div>
+<p>Énergie potentielle du système :</p>
+<div class="formula-box">$$U = \frac{1}{4\pi\varepsilon_0}\sum_{i=1}^{N}\sum_{\substack{j=1\\j>i}}^{N}\frac{q_i q_j}{r_{ij}} = \frac{1}{2}\sum_{i=1}^{N}q_i V(r_i)$$</div>
+<div class="card warn">
+<div class="card-label">Piège classique</div>
+<p>Le facteur $1/2$ évite de compter deux fois chaque paire $(i,j)$ et $(j,i)$. Avec la contrainte $j > i$, pas de facteur $1/2$.</p>
+</div>
+
+<h2 id="s5">5. Distributions continues</h2>
+<div class="formula-box">$$V(\vec{r}) = \frac{1}{4\pi\varepsilon_0}\int \frac{dq}{\mathscr{r}}$$</div>
+<p>Selon le type de distribution :</p>
+<ul>
+<li>Linéique : $dq = \lambda\,dl'$ → $V = \frac{1}{4\pi\varepsilon_0}\int\frac{\lambda}{r}\,dl'$</li>
+<li>Surfacique : $dq = \sigma\,da'$ → $V = \frac{1}{4\pi\varepsilon_0}\int\frac{\sigma}{r}\,da'$</li>
+<li>Volumique : $dq = \rho\,d\tau'$ → $V = \frac{1}{4\pi\varepsilon_0}\int\frac{\rho}{r}\,d\tau'$</li>
+</ul>
+
+<h2 id="s6">6. Relation $\vec{E} = -\vec{\nabla}V$</h2>
+<div class="formula-box">$$\vec{E} = -\vec{\nabla}V \quad\Longleftrightarrow\quad E_x = -\frac{\partial V}{\partial x},\; E_y = -\frac{\partial V}{\partial y},\; E_z = -\frac{\partial V}{\partial z}$$</div>
+<div class="card beyond">
+<div class="card-label">Avantage majeur</div>
+<p>Le potentiel $V$ est un scalaire : une seule fonction à déterminer au lieu des 3 composantes de $\vec{E}$. On gagne en efficacité !</p>
+</div>
+
+<h2 id="s7">7. Équations de Poisson et Laplace</h2>
+<p>En combinant $\vec{E} = -\vec{\nabla}V$ et $\vec{\nabla}\cdot\vec{E} = \rho/\varepsilon_0$ :</p>
+<div class="formula-box">$$\nabla^2 V = -\frac{\rho}{\varepsilon_0} \quad\text{(Poisson)}$$</div>
+<p>En absence de charges ($\rho = 0$) :</p>
+<div class="formula-box">$$\nabla^2 V = 0 \quad\text{(Laplace)}$$</div>
+
+<h2 id="s8">8. Champ uniforme et indépendance du chemin</h2>
+<p>Pour un champ uniforme $\vec{E} = E_0(-\vec{u}_y)$ :</p>
+<ul>
+<li>$\Delta V = -E_0 d < 0$ (le potentiel décroît dans le sens du champ)</li>
+<li>$\Delta V$ ne dépend pas du chemin (conservativité de $\vec{E}$)</li>
+<li>Les équipotentielles sont perpendiculaires aux lignes de champ</li>
+</ul>
+
+</div>
+<button class="fab" onclick="document.querySelector('.bookmark-panel').classList.toggle('open')">☰</button>
+<div class="bookmark-panel">
+<div class="bp-title">Navigation</div>
+<a href="#s1">1. Analogie gravitationnelle</a>
+<a href="#s2">2. Potentiel électrique</a>
+<a href="#s3">3. Charge ponctuelle</a>
+<a href="#s4">4. Superposition & énergie</a>
+<a href="#s5">5. Distributions continues</a>
+<a href="#s6">6. E = -∇V</a>
+<a href="#s7">7. Poisson & Laplace</a>
+<a href="#s8">8. Champ uniforme</a>
+</div>
+</body></html>

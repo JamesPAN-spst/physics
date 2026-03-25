@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch.1 — Charges et Force de Coulomb</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" async></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e14;--card:#111820;--card2:#151d28;--border:#1e2a3a;
+  --text:#c8d6e5;--text-dim:#6b7d93;--heading:#e2e8f0;
+  --accent:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;
+  --radius:14px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:.82rem;margin-bottom:20px;transition:color .2s}
+.back:hover{color:var(--accent)}
+h1{font-size:1.6rem;font-weight:700;color:var(--heading);margin-bottom:8px}
+.subtitle{color:var(--text-dim);font-size:.85rem;margin-bottom:32px}
+h2{font-size:1.2rem;font-weight:600;color:var(--heading);margin:36px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:1rem;font-weight:600;color:var(--accent);margin:24px 0 12px}
+p,li{font-size:.88rem;line-height:1.75;margin-bottom:10px}
+ul,ol{padding-left:20px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0}
+.card.tip{border-left:3px solid var(--green)}
+.card.warn{border-left:3px solid var(--amber)}
+.card.danger{border-left:3px solid var(--red)}
+.card.beyond{border-left:3px solid #8b5cf6;background:rgba(139,92,246,.05)}
+.card-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.card.tip .card-label{color:var(--green)}
+.card.warn .card-label{color:var(--amber)}
+.card.danger .card-label{color:var(--red)}
+.card.beyond .card-label{color:#8b5cf6}
+.formula-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:14px 0;text-align:center;font-size:1.05rem}
+.outline{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:32px}
+.outline h3{margin-top:0;color:var(--heading)}
+.outline ul{list-style:none;padding:0}
+.outline li{padding:6px 0;border-bottom:1px solid rgba(30,42,58,.5)}
+.outline li:last-child{border:none}
+.outline a{color:var(--accent);text-decoration:none;font-size:.85rem}
+.outline a:hover{text-decoration:underline}
+/* Floating bookmark */
+.fab{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;
+  border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(59,130,246,.3);z-index:1000;transition:transform .2s}
+.fab:hover{transform:scale(1.1)}
+.bookmark-panel{position:fixed;bottom:80px;right:24px;width:280px;max-height:60vh;overflow-y:auto;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;z-index:999;
+  display:none;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.bookmark-panel.open{display:block}
+.bookmark-panel a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;font-size:.8rem;border-radius:8px;margin-bottom:2px;transition:background .2s}
+.bookmark-panel a:hover,.bookmark-panel a.active{background:rgba(59,130,246,.12);color:var(--accent)}
+.bookmark-panel .bp-title{font-size:.7rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+/* Exercise specific */
+.question-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0;position:relative}
+.question-block .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.question-block .q-num{font-size:.78rem;font-weight:600;color:var(--accent)}
+.badge{font-size:.65rem;padding:2px 8px;border-radius:99px;font-weight:500}
+.badge-easy{background:rgba(34,197,94,.12);color:var(--green)}
+.badge-medium{background:rgba(245,158,11,.12);color:var(--amber)}
+.badge-hard{background:rgba(239,68,68,.12);color:var(--red)}
+.badge-trap{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.q-badges{display:flex;gap:6px}
+.options{margin:12px 0}
+.option{display:block;padding:10px 14px;margin:6px 0;border:1px solid var(--border);border-radius:10px;cursor:pointer;
+  font-size:.85rem;transition:all .2s;background:var(--card2)}
+.option:hover{border-color:var(--accent);background:rgba(59,130,246,.05)}
+.option.selected{border-color:var(--accent);background:rgba(59,130,246,.1)}
+.option.correct{border-color:var(--green);background:rgba(34,197,94,.1);color:var(--green)}
+.option.wrong{border-color:var(--red);background:rgba(239,68,68,.08);color:var(--red)}
+.option.show-correct{border-color:var(--green);background:rgba(34,197,94,.06)}
+.q-input{width:100%;padding:10px 14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.85rem;margin:8px 0}
+.q-input:focus{outline:none;border-color:var(--accent)}
+.q-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.q-btn{padding:7px 16px;border-radius:8px;border:none;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s}
+.q-btn-check{background:var(--accent);color:#fff}.q-btn-check:hover{background:#2563eb}
+.q-btn-reset{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.15)}.q-btn-reset:hover{background:rgba(239,68,68,.18)}
+.q-btn-explain{background:rgba(139,92,246,.1);color:#a78bfa;border:1px solid rgba(139,92,246,.15)}.q-btn-explain:hover{background:rgba(139,92,246,.18)}
+.explanation{display:none;margin-top:12px;padding:14px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.15);border-radius:10px;font-size:.83rem;line-height:1.6}
+.explanation.visible{display:block}
+.feedback{margin-top:8px;font-size:.82rem;font-weight:500}
+.feedback.ok{color:var(--green)}.feedback.nok{color:var(--red)}
+.error-badge{position:absolute;top:12px;right:16px;font-size:.68rem;color:var(--red);background:rgba(239,68,68,.1);padding:2px 8px;border-radius:99px}
+.stats-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 24px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.stats-bar .stat{text-align:center}.stats-bar .stat .v{font-size:1.3rem;font-weight:700;color:var(--heading)}.stats-bar .stat .l{font-size:.7rem;color:var(--text-dim)}
+.filter-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:99px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text-dim);transition:all .2s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.08)}
+</style>
+</head>
+<body>
+
+<div class="container">
+<a href="index.html" class="back">← Retour au tableau de bord</a>
+<h1>Chapitre 1 : Charges et Force de Coulomb</h1>
+<div class="subtitle">Loi de Coulomb · Principe de superposition · Équilibre mécanique</div>
+
+<div class="outline">
+<h3>📋 Plan du chapitre</h3>
+<ul>
+<li><a href="#sec1">1. Nature de la charge électrique</a></li>
+<li><a href="#sec2">2. Électrisation et transfert de charges</a></li>
+<li><a href="#sec3">3. Conducteurs vs Isolants</a></li>
+<li><a href="#sec4">4. Loi de Coulomb</a></li>
+<li><a href="#sec5">5. Principe de superposition</a></li>
+<li><a href="#sec6">6. Types de problèmes clés</a></li>
+<li><a href="#sec7">7. Applications réelles</a></li>
+<li><a href="#sec8">8. Au-delà du cours</a></li>
+</ul>
+</div>
+
+<h2 id="sec1">1. Nature de la charge électrique</h2>
+<p>La charge électrique est une propriété fondamentale de la matière. Elle existe sous deux types : <strong>positive</strong> (proton) et <strong>négative</strong> (électron).</p>
+
+<div class="card tip">
+<div class="card-label">Propriétés essentielles</div>
+<p><strong>Quantification</strong> : toute charge est un multiple entier de $e = 1{,}6 \times 10^{-19}$ C.<br>
+<strong>Conservation</strong> : la charge totale d'un système isolé est constante.<br>
+<strong>Additivité</strong> : la charge totale = somme algébrique de toutes les charges.</p>
+</div>
+
+<p>L'unité SI est le <strong>Coulomb</strong> [C], défini via le courant : 1 C = 1 A × 1 s. Un coulomb est une quantité de charge gigantesque — frotter un objet produit ~$10^{-8}$ C.</p>
+
+<div class="card warn">
+<div class="card-label">Piège classique</div>
+<p>Le proton n'est PAS élémentaire : il est composé de 3 quarks (uud) dont les charges sont $+\frac{2}{3}e$ et $-\frac{1}{3}e$. Mais les quarks isolés n'existent pas (confinement) → la charge observable minimale reste $e$.</p>
+</div>
+
+<h2 id="sec2">2. Électrisation et transfert de charges</h2>
+<p>Trois mécanismes d'électrisation :</p>
+<p><strong>Par frottement</strong> : transfert d'électrons entre deux matériaux (séquence triboélectrique). Le matériau avec plus d'affinité électronique capte les $e^-$.</p>
+<p><strong>Par contact</strong> : mise en commun des charges entre conducteurs → redistribution jusqu'à l'équilibre.</p>
+<p><strong>Par influence (induction)</strong> : sans contact, un corps chargé induit une redistribution des charges dans un conducteur voisin.</p>
+
+<div class="card tip">
+<div class="card-label">Rappel critique</div>
+<p>Seuls les <strong>électrons</strong> se déplacent. Quand on dit "transfert de charge positive", on décrit en réalité un déficit d'électrons qui migre.</p>
+</div>
+
+<h2 id="sec3">3. Conducteurs vs Isolants</h2>
+<p><strong>Conducteurs</strong> : ~1 $e^-$ libre par atome (métaux). Les charges se répartissent sur la surface. Grande mobilité des porteurs.</p>
+<p><strong>Isolants (diélectriques)</strong> : pas d'électrons libres. Charges localisées. Polarisation possible sous champ E.</p>
+<p><strong>Semi-conducteurs</strong> : comportement intermédiaire, contrôlable par dopage (théorie des bandes : gap entre bande de valence et bande de conduction).</p>
+
+<h2 id="sec4">4. Loi de Coulomb</h2>
+<p>La force exercée par une charge source $q$ sur une charge test $Q$, séparées d'une distance $r$ :</p>
+
+<div class="formula-box">
+$$\vec{F} = \frac{1}{4\pi\varepsilon_0} \frac{qQ}{r^2} \hat{r}$$
+</div>
+
+<p>avec $\varepsilon_0 = 8{,}85 \times 10^{-12}$ C²/(N·m²) et $k = \frac{1}{4\pi\varepsilon_0} = 9 \times 10^9$ N·m²/C².</p>
+
+<div class="card tip">
+<div class="card-label">Direction du vecteur</div>
+<p>$\hat{r}$ pointe de la source $q$ vers le point d'observation. Si $qQ > 0$ → répulsion (force selon $+\hat{r}$). Si $qQ < 0$ → attraction (force selon $-\hat{r}$).</p>
+</div>
+
+<div class="card warn">
+<div class="card-label">Piège d'examen</div>
+<p>La loi de Coulomb n'est valable que pour des <strong>charges ponctuelles</strong> (ou sphères uniformément chargées vues de l'extérieur). Pour des distributions continues → intégration (Ch.2).</p>
+</div>
+
+<h3 id="sec4b">Comparaison avec la gravitation</h3>
+<p>Les deux forces sont en $1/r^2$, mais $|F_E/F_G| \sim 10^{36}$ pour deux protons. La force électrique domine à toutes les échelles sauf cosmologique (neutralité globale de la matière).</p>
+
+<h2 id="sec5">5. Principe de superposition</h2>
+<p>L'interaction entre deux charges n'est pas affectée par les autres. La force totale sur $Q$ :</p>
+<div class="formula-box">
+$$\vec{F}_Q = \frac{Q}{4\pi\varepsilon_0} \sum_{i=1}^{N} \frac{q_i}{|\vec{r}-\vec{r}_i|^2} \hat{u}_{\vec{r}-\vec{r}_i}$$
+</div>
+
+<div class="card danger">
+<div class="card-label">Erreur fréquente</div>
+<p>C'est une <strong>somme vectorielle</strong> ! Il faut projeter chaque force sur les axes $(x,y)$ avant de sommer. Ne JAMAIS sommer les modules directement sauf si toutes les forces sont colinéaires.</p>
+</div>
+
+<h2 id="sec6">6. Types de problèmes clés</h2>
+
+<h3 id="sec6a">Type A : Force sur une charge dans un polygone</h3>
+<p>Méthode : (1) identifier chaque paire source-cible, (2) calculer $|\vec{F}_i|$, (3) décomposer en $(F_x, F_y)$, (4) sommer les composantes, (5) calculer $|\vec{F}|$ et l'angle.</p>
+<p><em>Exemple</em> : triangle équilatéral (TD1 Q1), triangle rectangle (TD1 Q2), carré (TD1 Q3).</p>
+
+<h3 id="sec6b">Type B : Équilibre mécanique de charges suspendues</h3>
+<p>On fait le bilan des forces : poids $\vec{P}$, tension $\vec{T}$, force de Coulomb $\vec{F}_E$. Puis on projette et on élimine $T$.</p>
+<p>Pour deux sphères suspendues par des fils de longueur $l$, angle $\theta$ :</p>
+<div class="formula-box">
+$$\tan\theta = \frac{F_E}{mg} = \frac{kq^2}{mg(2l\sin\theta)^2}$$
+</div>
+<p><em>Exemples</em> : TD1 Q4 (2 sphères), TD1 Q5 (3 particules en triangle, $L \gg a$).</p>
+
+<h2 id="sec7">7. Applications réelles</h2>
+<div class="card">
+<p><strong>Photocopieuse / imprimante laser</strong> : tambour en sélénium (photoconducteur) chargé positivement. La lumière rend les zones éclairées conductrices → la charge s'écoule. Les zones sombres retiennent l'encre (toner chargé −). Le papier chargé + attire le toner.</p>
+<p><strong>Empreintes digitales</strong> : microparticules d'or chargées + adhèrent aux protéines (chargées −) laissées par les doigts.</p>
+<p><strong>Électroscope à feuilles</strong> : détection de charge par répulsion de deux feuilles métalliques.</p>
+</div>
+
+<h2 id="sec8">8. Au-delà du cours</h2>
+<div class="card beyond">
+<div class="card-label">Hors programme</div>
+<p><strong>QED (Quantum Electrodynamics)</strong> : l'interaction électromagnétique est médiée par l'échange de <strong>photons virtuels</strong>. Leur masse nulle → portée infinie de l'interaction EM. C'est le modèle le plus précis de la physique ($g$-factor de l'électron prédit à $10^{-12}$ près).</p>
+<p><strong>Invariance de jauge U(1)</strong> : la conservation de la charge est une conséquence du théorème de Noether appliqué à la symétrie de jauge locale $U(1)$ du Lagrangien de l'électrodynamique.</p>
+<p><strong>Quarks et confinement</strong> : les quarks portent des charges fractionnaires ($\pm e/3$, $\pm 2e/3$) mais le <strong>confinement de couleur</strong> (interaction forte) interdit leur existence isolée. La charge observable reste toujours un multiple entier de $e$.</p>
+</div>
+
+</div>
+
+<button class="fab" onclick="toggleBookmarks()" title="Navigation rapide">☰</button>
+<div class="bookmark-panel" id="bookmarkPanel"></div>
+<script>
+function toggleBookmarks(){document.getElementById('bookmarkPanel').classList.toggle('open')}
+document.addEventListener('click',e=>{const p=document.getElementById('bookmarkPanel');const f=document.querySelector('.fab');
+if(!p.contains(e.target)&&!f.contains(e.target))p.classList.remove('open')});
+// Build bookmark list
+const headings=document.querySelectorAll('h2[id],h3[id]');const bp=document.getElementById('bookmarkPanel');
+bp.innerHTML='<div class="bp-title">Navigation rapide</div>';
+headings.forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;
+a.style.paddingLeft=h.tagName==='H3'?'24px':'12px';
+a.addEventListener('click',()=>bp.classList.remove('open'));bp.appendChild(a)});
+// Scroll spy
+function updateSpy(){const scroll=window.scrollY+100;let current='';
+headings.forEach(h=>{if(h.offsetTop<=scroll)current=h.id});
+bp.querySelectorAll('a').forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)});}
+window.addEventListener('scroll',updateSpy);updateSpy();
+</script>
+</body></html>

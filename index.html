@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Électromagnétisme — Révision Interactive</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e14;--card:#111820;--card-hover:#161e2a;
+  --border:#1e2a3a;--text:#c8d6e5;--text-dim:#6b7d93;
+  --accent:#3b82f6;--accent-glow:rgba(59,130,246,.15);
+  --green:#22c55e;--amber:#f59e0b;--red:#ef4444;
+  --radius:16px;--glass:rgba(17,24,32,.85);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(ellipse at 30% 20%,rgba(59,130,246,.06),transparent 50%),
+  radial-gradient(ellipse at 70% 80%,rgba(139,92,246,.04),transparent 50%);
+  pointer-events:none;z-index:0}
+.container{max-width:1100px;margin:0 auto;padding:40px 24px;position:relative;z-index:1}
+header{text-align:center;margin-bottom:56px}
+header h1{font-size:2.2rem;font-weight:700;letter-spacing:-.02em;
+  background:linear-gradient(135deg,#e2e8f0,#94a3b8);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header .sub{color:var(--text-dim);font-size:.9rem;margin-top:8px;font-weight:400}
+.progress-bar-container{margin:28px auto 0;max-width:500px;background:var(--border);border-radius:99px;height:6px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),#8b5cf6);border-radius:99px;transition:width .6s ease;width:0}
+.progress-label{text-align:center;margin-top:8px;font-size:.8rem;color:var(--text-dim)}
+.grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.chapter-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;
+  transition:all .3s ease;position:relative;overflow:hidden}
+.chapter-card:hover{background:var(--card-hover);border-color:var(--accent);transform:translateY(-2px);
+  box-shadow:0 8px 32px rgba(59,130,246,.08)}
+.chapter-card .num{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);margin-bottom:8px}
+.chapter-card h2{font-size:1.15rem;font-weight:600;color:#e2e8f0;margin-bottom:6px}
+.chapter-card .desc{font-size:.82rem;color:var(--text-dim);line-height:1.5;margin-bottom:20px}
+.chapter-card .topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.chapter-card .topics span{font-size:.7rem;padding:3px 10px;border-radius:99px;background:rgba(59,130,246,.1);color:var(--accent);border:1px solid rgba(59,130,246,.15)}
+.chapter-card .actions{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:10px;font-size:.8rem;font-weight:500;
+  text-decoration:none;transition:all .2s ease;cursor:pointer;border:none}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#2563eb;box-shadow:0 4px 16px rgba(59,130,246,.3)}
+.btn-secondary{background:rgba(59,130,246,.1);color:var(--accent);border:1px solid rgba(59,130,246,.2)}
+.btn-secondary:hover{background:rgba(59,130,246,.18)}
+.chapter-card .mini-progress{margin-top:16px;display:flex;align-items:center;gap:10px}
+.chapter-card .mini-progress .bar{flex:1;height:4px;background:var(--border);border-radius:99px;overflow:hidden}
+.chapter-card .mini-progress .bar .fill{height:100%;background:var(--green);border-radius:99px;transition:width .4s}
+.chapter-card .mini-progress .pct{font-size:.72rem;color:var(--text-dim);min-width:36px;text-align:right}
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;text-align:center}
+.stat-card .val{font-size:1.8rem;font-weight:700;color:#e2e8f0}
+.stat-card .label{font-size:.75rem;color:var(--text-dim);margin-top:4px}
+.reset-all{text-align:center;margin-top:40px}
+.reset-all button{background:none;border:1px solid var(--border);color:var(--text-dim);padding:8px 20px;border-radius:8px;
+  font-size:.78rem;cursor:pointer;transition:all .2s}
+.reset-all button:hover{border-color:var(--red);color:var(--red)}
+footer{text-align:center;margin-top:48px;padding-top:24px;border-top:1px solid var(--border);color:var(--text-dim);font-size:.75rem}
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Éléments d'Électromagnétisme</h1>
+    <div class="sub">MIO2M200 · Physique 2 · Université Paris Cité · Révision Interactive</div>
+    <div class="progress-bar-container"><div class="progress-bar-fill" id="globalBar"></div></div>
+    <div class="progress-label" id="globalLabel">Chargement...</div>
+  </header>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="val" id="totalQ">0</div><div class="label">Questions totales</div></div>
+    <div class="stat-card"><div class="val" id="totalCorrect">0</div><div class="label">Réponses correctes</div></div>
+    <div class="stat-card"><div class="val" id="totalErrors">0</div><div class="label">Erreurs cumulées</div></div>
+  </div>
+
+  <div class="grid" id="chapterGrid"></div>
+
+  <div class="reset-all"><button onclick="resetAll()">Réinitialiser toute la progression</button></div>
+  <footer>Système de révision — Mise à jour progressive</footer>
+</div>
+
+<script>
+const CHAPTERS = [
+  {
+    id: 'ch1', num: 'Chapitre 1', title: 'Charges et Force de Coulomb',
+    desc: 'Charges électriques, loi de Coulomb, principe de superposition, applications numériques.',
+    topics: ['Charge électrique', 'Loi de Coulomb', 'Superposition', 'Équilibre'],
+    knowledge: 'ch1-knowledge.html', exercises: 'ch1-exercises.html', totalQ: 20
+  },
+  {
+    id: 'ch2', num: 'Chapitre 2', title: 'Champ Électrique et Distributions',
+    desc: 'Champ E, distributions continues (λ, σ, ρ), expression intégrale, symétries et principe de Curie.',
+    topics: ['Champ E', 'Distributions', 'Intégrale', 'Symétries', 'Curie'],
+    knowledge: 'ch2-knowledge.html', exercises: 'ch2-exercises.html', totalQ: 20
+  },
+  {
+    id: 'ch3', num: 'Chapitre 3', title: 'Théorème de Gauss',
+    desc: 'Flux du champ E, théorème de Gauss, surfaces de Gauss, applications aux symétries sphérique et cylindrique.',
+    topics: ['Flux', 'Gauss', 'Surface fermée', 'Sphérique', 'Cylindrique'],
+    knowledge: 'ch3-knowledge.html', exercises: 'ch3-exercises.html', totalQ: 18
+  },
+  {
+    id: 'ch4', num: 'Chapitre 4', title: 'Opérateurs Différentiels & Gauss Local',
+    desc: 'Gradient, divergence, rotationnel, loi locale de Gauss, théorèmes de Stokes et Green-Ostrogradski.',
+    topics: ['Gradient', 'Divergence', 'Rotationnel', 'Maxwell', 'Stokes'],
+    knowledge: 'ch4-knowledge.html', exercises: 'ch4-exercises.html', totalQ: 20
+  },
+  {
+    id: 'ch5', num: 'Chapitre 5', title: 'Le Potentiel Électrique',
+    desc: 'Potentiel, énergie potentielle, distributions continues, relation E = −∇V, Poisson & Laplace.',
+    topics: ['Potentiel V', 'E = −∇V', 'Poisson', 'Laplace', 'eV'],
+    knowledge: 'ch5-knowledge.html', exercises: 'ch5-exercises.html', totalQ: 20
+  },
+  {
+    id: 'ch6', num: 'Chapitre 6', title: 'Dipôle, Énergie & Condensateurs',
+    desc: 'Moment dipolaire, molécule H₂O, énergie électrostatique, condensateurs plan et cylindrique.',
+    topics: ['Dipôle', 'Couple', 'Énergie U', 'Condensateur', 'Capacité'],
+    knowledge: 'ch6-knowledge.html', exercises: 'ch6-exercises.html', totalQ: 20
+  }
+];
+
+function getProgress(chId) {
+  try { return JSON.parse(localStorage.getItem('em_progress_' + chId)) || {}; } catch(e) { return {}; }
+}
+
+function renderChapters() {
+  const grid = document.getElementById('chapterGrid');
+  let totalQ = 0, totalC = 0, totalE = 0;
+  grid.innerHTML = '';
+  CHAPTERS.forEach(ch => {
+    const prog = getProgress(ch.id);
+    const answered = Object.keys(prog).filter(k => prog[k].correct !== undefined).length;
+    const correct = Object.keys(prog).filter(k => prog[k].correct === true).length;
+    const errors = Object.values(prog).reduce((s,v) => s + (v.errors || 0), 0);
+    const pct = ch.totalQ > 0 ? Math.round((correct / ch.totalQ) * 100) : 0;
+    totalQ += ch.totalQ; totalC += correct; totalE += errors;
+
+    const card = document.createElement('div');
+    card.className = 'chapter-card';
+    card.innerHTML = `
+      <div class="num">${ch.num}</div>
+      <h2>${ch.title}</h2>
+      <div class="desc">${ch.desc}</div>
+      <div class="topics">${ch.topics.map(t => `<span>${t}</span>`).join('')}</div>
+      <div class="actions">
+        <a href="${ch.knowledge}" class="btn btn-primary">📖 Cours</a>
+        <a href="${ch.exercises}" class="btn btn-secondary">✏️ Exercices</a>
+      </div>
+      <div class="mini-progress">
+        <div class="bar"><div class="fill" style="width:${pct}%"></div></div>
+        <div class="pct">${pct}%</div>
+      </div>`;
+    grid.appendChild(card);
+  });
+
+  document.getElementById('totalQ').textContent = totalQ;
+  document.getElementById('totalCorrect').textContent = totalC;
+  document.getElementById('totalErrors').textContent = totalE;
+  const globalPct = totalQ > 0 ? Math.round((totalC / totalQ) * 100) : 0;
+  document.getElementById('globalBar').style.width = globalPct + '%';
+  document.getElementById('globalLabel').textContent = `Progression globale : ${totalC}/${totalQ} (${globalPct}%)`;
+}
+
+function resetAll() {
+  if (!confirm('Réinitialiser toute la progression ?')) return;
+  CHAPTERS.forEach(ch => localStorage.removeItem('em_progress_' + ch.id));
+  renderChapters();
+}
+
+renderChapters();
+</script>
+</body>
+</html>

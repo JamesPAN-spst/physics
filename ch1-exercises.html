@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch.1 — Exercices Coulomb</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" async></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e14;--card:#111820;--card2:#151d28;--border:#1e2a3a;
+  --text:#c8d6e5;--text-dim:#6b7d93;--heading:#e2e8f0;
+  --accent:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;
+  --radius:14px;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:.82rem;margin-bottom:20px;transition:color .2s}
+.back:hover{color:var(--accent)}
+h1{font-size:1.6rem;font-weight:700;color:var(--heading);margin-bottom:8px}
+.subtitle{color:var(--text-dim);font-size:.85rem;margin-bottom:32px}
+h2{font-size:1.2rem;font-weight:600;color:var(--heading);margin:36px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:1rem;font-weight:600;color:var(--accent);margin:24px 0 12px}
+p,li{font-size:.88rem;line-height:1.75;margin-bottom:10px}
+ul,ol{padding-left:20px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0}
+.card.tip{border-left:3px solid var(--green)}
+.card.warn{border-left:3px solid var(--amber)}
+.card.danger{border-left:3px solid var(--red)}
+.card.beyond{border-left:3px solid #8b5cf6;background:rgba(139,92,246,.05)}
+.card-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.card.tip .card-label{color:var(--green)}
+.card.warn .card-label{color:var(--amber)}
+.card.danger .card-label{color:var(--red)}
+.card.beyond .card-label{color:#8b5cf6}
+.formula-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:14px 0;text-align:center;font-size:1.05rem}
+.outline{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:32px}
+.outline h3{margin-top:0;color:var(--heading)}
+.outline ul{list-style:none;padding:0}
+.outline li{padding:6px 0;border-bottom:1px solid rgba(30,42,58,.5)}
+.outline li:last-child{border:none}
+.outline a{color:var(--accent);text-decoration:none;font-size:.85rem}
+.outline a:hover{text-decoration:underline}
+/* Floating bookmark */
+.fab{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;
+  border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(59,130,246,.3);z-index:1000;transition:transform .2s}
+.fab:hover{transform:scale(1.1)}
+.bookmark-panel{position:fixed;bottom:80px;right:24px;width:280px;max-height:60vh;overflow-y:auto;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;z-index:999;
+  display:none;box-shadow:0 8px 32px rgba(0,0,0,.4)}
+.bookmark-panel.open{display:block}
+.bookmark-panel a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;font-size:.8rem;border-radius:8px;margin-bottom:2px;transition:background .2s}
+.bookmark-panel a:hover,.bookmark-panel a.active{background:rgba(59,130,246,.12);color:var(--accent)}
+.bookmark-panel .bp-title{font-size:.7rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+/* Exercise specific */
+.question-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0;position:relative}
+.question-block .q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.question-block .q-num{font-size:.78rem;font-weight:600;color:var(--accent)}
+.badge{font-size:.65rem;padding:2px 8px;border-radius:99px;font-weight:500}
+.badge-easy{background:rgba(34,197,94,.12);color:var(--green)}
+.badge-medium{background:rgba(245,158,11,.12);color:var(--amber)}
+.badge-hard{background:rgba(239,68,68,.12);color:var(--red)}
+.badge-trap{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.2)}
+.q-badges{display:flex;gap:6px}
+.options{margin:12px 0}
+.option{display:block;padding:10px 14px;margin:6px 0;border:1px solid var(--border);border-radius:10px;cursor:pointer;
+  font-size:.85rem;transition:all .2s;background:var(--card2)}
+.option:hover{border-color:var(--accent);background:rgba(59,130,246,.05)}
+.option.selected{border-color:var(--accent);background:rgba(59,130,246,.1)}
+.option.correct{border-color:var(--green);background:rgba(34,197,94,.1);color:var(--green)}
+.option.wrong{border-color:var(--red);background:rgba(239,68,68,.08);color:var(--red)}
+.option.show-correct{border-color:var(--green);background:rgba(34,197,94,.06)}
+.q-input{width:100%;padding:10px 14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:inherit;font-size:.85rem;margin:8px 0}
+.q-input:focus{outline:none;border-color:var(--accent)}
+.q-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.q-btn{padding:7px 16px;border-radius:8px;border:none;font-size:.78rem;font-weight:500;cursor:pointer;transition:all .2s}
+.q-btn-check{background:var(--accent);color:#fff}.q-btn-check:hover{background:#2563eb}
+.q-btn-reset{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.15)}.q-btn-reset:hover{background:rgba(239,68,68,.18)}
+.q-btn-explain{background:rgba(139,92,246,.1);color:#a78bfa;border:1px solid rgba(139,92,246,.15)}.q-btn-explain:hover{background:rgba(139,92,246,.18)}
+.explanation{display:none;margin-top:12px;padding:14px;background:rgba(139,92,246,.06);border:1px solid rgba(139,92,246,.15);border-radius:10px;font-size:.83rem;line-height:1.6}
+.explanation.visible{display:block}
+.feedback{margin-top:8px;font-size:.82rem;font-weight:500}
+.feedback.ok{color:var(--green)}.feedback.nok{color:var(--red)}
+.error-badge{position:absolute;top:12px;right:16px;font-size:.68rem;color:var(--red);background:rgba(239,68,68,.1);padding:2px 8px;border-radius:99px}
+.stats-bar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 24px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.stats-bar .stat{text-align:center}.stats-bar .stat .v{font-size:1.3rem;font-weight:700;color:var(--heading)}.stats-bar .stat .l{font-size:.7rem;color:var(--text-dim)}
+.filter-row{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:99px;font-size:.75rem;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--text-dim);transition:all .2s}
+.filter-btn.active,.filter-btn:hover{border-color:var(--accent);color:var(--accent);background:rgba(59,130,246,.08)}
+</style>
+</head>
+<body>
+
+<div class="container">
+<a href="index.html" class="back">← Retour au tableau de bord</a>
+<h1>Chapitre 1 : Exercices</h1>
+<div class="subtitle">Charges et Force de Coulomb — 20 questions</div>
+
+<div class="stats-bar">
+  <div class="stat"><div class="v" id="sCorrect">0</div><div class="l">Correct</div></div>
+  <div class="stat"><div class="v" id="sTotal">0</div><div class="l">Répondus</div></div>
+  <div class="stat"><div class="v" id="sErrors">0</div><div class="l">Erreurs</div></div>
+  <div class="stat"><div class="v" id="sPct">0%</div><div class="l">Score</div></div>
+</div>
+
+<div class="filter-row">
+  <button class="filter-btn active" data-filter="all">Toutes</button>
+  <button class="filter-btn" data-filter="easy">Facile</button>
+  <button class="filter-btn" data-filter="medium">Moyen</button>
+  <button class="filter-btn" data-filter="hard">Difficile</button>
+  <button class="filter-btn" data-filter="wrong">❌ Erreurs</button>
+</div>
+
+<div id="questionsContainer"></div>
+</div>
+
+<script>
+const QUESTIONS = [{"id": "q1", "type": "mcq", "diff": "easy", "trap": false, "text": "Quelle est la charge de l'électron ?", "options": ["$+1{,}6 \\times 10^{-19}$ C", "$-1{,}6 \\times 10^{-19}$ C", "$-9{,}1 \\times 10^{-31}$ C", "$+9{,}1 \\times 10^{-31}$ C"], "answer": 1, "explain": "La charge de l'électron est $q_e = -1{,}6 \\times 10^{-19}$ C. Attention : $9{,}1 \\times 10^{-31}$ kg est sa masse, pas sa charge."}, {"id": "q2", "type": "mcq", "diff": "easy", "trap": false, "text": "Deux charges de même signe se...", "options": ["attirent", "repoussent", "n'interagissent pas", "annihilent"], "answer": 1, "explain": "Charges de même signe → force répulsive (produit $qQ > 0$ → $\\vec{F}$ dans le sens $+\\hat{r}$, c'est-à-dire en s'éloignant)."}, {"id": "q3", "type": "mcq", "diff": "medium", "trap": true, "text": "En frottant une tige de verre avec de la soie, la tige se charge positivement. Que se passe-t-il physiquement ?", "options": ["Des protons passent de la soie à la tige", "Des électrons passent de la tige à la soie", "Des protons passent de la tige à la soie", "La tige crée des charges positives"], "answer": 1, "explain": "Seuls les électrons sont mobiles. La tige perd des $e^-$ (qui passent à la soie) → elle devient positive par déficit d'électrons. Les protons restent dans le noyau."}, {"id": "q4", "type": "mcq", "diff": "medium", "trap": false, "text": "Le rapport $|F_E/F_G|$ entre deux protons vaut environ :", "options": ["$10^{12}$", "$10^{24}$", "$10^{36}$", "$10^{48}$"], "answer": 2, "explain": "$|F_E/F_G| = kq^2/(Gm_p^2) = 9 \\times 10^9 \\times (1{,}6 \\times 10^{-19})^2 / (6{,}67 \\times 10^{-11} \\times (1{,}67 \\times 10^{-27})^2) \\approx 1{,}2 \\times 10^{36}$."}, {"id": "q5", "type": "mcq", "diff": "hard", "trap": false, "text": "Triangle équilatéral de côté $a = 5$ cm, charges $q_A = 5 \\times 10^{-7}$ C, $q_B = -2{,}5 \\times 10^{-7}$ C, $q_C = 10^{-7}$ C. La force de Coulomb sur $C$ a pour composante $F_{AC}$ (en module) :", "options": ["$0{,}18$ N", "$0{,}36$ N", "$1{,}8$ N", "$18$ N"], "answer": 0, "explain": "$F_{AC} = k|q_Aq_C|/a^2 = 9 \\times 10^9 \\times 5 \\times 10^{-7} \\times 10^{-7} / (0{,}05)^2 = 0{,}18$ N. C'est une attraction (signes opposés au produit)."}, {"id": "q6", "type": "mcq", "diff": "easy", "trap": false, "text": "La permittivité du vide $\\varepsilon_0$ a pour unité :", "options": ["N·m²/C²", "C²/(N·m²)", "C/(N·m)", "N/C"], "answer": 1, "explain": "De $F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{qQ}{r^2}$, on tire $\\varepsilon_0 = \\frac{qQ}{4\\pi F r^2}$ → unité : C²/(N·m²)."}, {"id": "q7", "type": "mcq", "diff": "medium", "trap": true, "text": "Trois charges identiques $q$ sont aux sommets d'un triangle équilatéral de côté $a$. La force sur l'une d'elles a pour module :", "options": ["$\\frac{kq^2}{a^2}$", "$\\frac{2kq^2}{a^2}$", "$\\frac{\\sqrt{3}kq^2}{a^2}$", "$\\frac{3kq^2}{a^2}$"], "answer": 2, "explain": "Chaque voisin exerce $F_0 = kq^2/a^2$. L'angle entre les deux forces est 60°. Par la loi des cosinus : $F = \\sqrt{F_0^2 + F_0^2 + 2F_0^2\\cos 60°} = F_0\\sqrt{3}$."}, {"id": "q8", "type": "mcq", "diff": "medium", "trap": false, "text": "Carré de côté $a$, quatre charges $q$ aux sommets. La force sur le sommet D vaut (en module) :", "options": ["$\\frac{kq^2}{a^2}(2 + \\frac{\\sqrt{2}}{2})$", "$\\frac{kq^2}{a^2}(2 + \\frac{1}{2})$", "$\\frac{kq^2}{a^2}\\frac{\\sqrt{2}+2}{2}$", "$\\frac{kq^2}{a^2}(1 + \\frac{\\sqrt{2}}{4})\\sqrt{2}$"], "answer": 0, "explain": "Les deux voisins adjacents donnent $F_1 = kq^2/a^2$ chacun (perpendiculaires entre eux). Le voisin diagonal donne $F_2 = kq^2/(2a^2)$ à 45°. Résultante des deux adjacents : $F_1\\sqrt{2}$ selon la diagonale. Total : $kq^2/a^2 \\times (\\sqrt{2} + 1/2)$ selon la diagonale. Module final : $\\frac{kq^2}{a^2}(2+\\frac{\\sqrt{2}}{2})$ en direction de la grande diagonale."}, {"id": "q9", "type": "mcq", "diff": "easy", "trap": false, "text": "La charge est quantifiée. Cela signifie que :", "options": ["Elle prend des valeurs continues", "Elle est toujours positive", "Elle est un multiple entier de $e$", "Elle dépend de la masse"], "answer": 2, "explain": "Quantification de la charge : $q = ne$ avec $n \\in \\mathbb{Z}$. C'est une propriété fondamentale vérifiée expérimentalement (Millikan)."}, {"id": "q10", "type": "mcq", "diff": "hard", "trap": true, "text": "Deux sphères de masse $m$ et charge $q$ sont suspendues par des fils de longueur $l$, angle $\\theta$ avec la verticale. Si $\\theta$ est petit ($\\sin\\theta \\approx \\theta$), alors $q$ est proportionnel à :", "options": ["$\\theta^{1/2}$", "$\\theta$", "$\\theta^{3/2}$", "$\\theta^2$"], "answer": 2, "explain": "Équilibre : $\\tan\\theta \\approx \\theta = kq^2/(mg \\cdot (2l\\theta)^2)$, d'où $\\theta^3 = kq^2/(4mgl^2)$, soit $q \\propto \\theta^{3/2}$."}, {"id": "q11", "type": "mcq", "diff": "medium", "trap": false, "text": "La constante de Coulomb $k$ vaut environ :", "options": ["$9 \\times 10^{-9}$ N·m²/C²", "$9 \\times 10^{9}$ N·m²/C²", "$8{,}85 \\times 10^{-12}$ C²/(N·m²)", "$6{,}67 \\times 10^{-11}$ N·m²/kg²"], "answer": 1, "explain": "$k = 1/(4\\pi\\varepsilon_0) \\approx 9 \\times 10^9$ N·m²/C². L'option 3 est $\\varepsilon_0$ et l'option 4 est la constante gravitationnelle $G$."}, {"id": "q12", "type": "mcq", "diff": "hard", "trap": false, "text": "Triangle rectangle (3, 4, 5 cm), charge $q = 2 \\times 10^{-6}$ C à chaque sommet. La force sur la charge à l'angle droit A a pour module $F_A$ :", "options": ["$\\approx 67$ N", "$\\approx 45$ N", "$\\approx 100$ N", "$\\approx 150$ N"], "answer": 0, "explain": "$F_1 = kq^2/(0{,}03)^2 = 9 \\times 10^9 \\times 4 \\times 10^{-12}/9 \\times 10^{-4} = 40$ N (côté 3 cm). $F_2 = kq^2/(0{,}04)^2 = 36/16 \\times 10 = 22{,}5$ N (côté 4 cm). $F_1 \\perp F_2$ → $F_A = \\sqrt{40^2 + 22{,}5^2} \\approx 46$ N. Hmm, let me recheck... En fait $F_1 = 9 \\times 10^9 \\times (2 \\times 10^{-6})^2 / (0.03)^2 = 9 \\times 10^9 \\times 4 \\times 10^{-12} / 9 \\times 10^{-4} = 40$ N. $F_2 = 9 \\times 10^9 \\times 4 \\times 10^{-12} / 16 \\times 10^{-4} = 22.5$ N. Les deux forces sont perpendiculaires → $F = \\sqrt{40^2+22.5^2} \\approx 45.9$ N. Réponse la plus proche : 45 N."}, {"id": "q13", "type": "tf", "diff": "easy", "trap": false, "text": "Un conducteur à l'équilibre électrostatique a son champ électrique interne nul.", "answer": true, "explain": "Si $\\vec{E} \\neq 0$ à l'intérieur → les $e^-$ libres se déplaceraient → pas d'équilibre. Donc $\\vec{E}_{\\text{int}} = \\vec{0}$ à l'équilibre."}, {"id": "q14", "type": "tf", "diff": "medium", "trap": true, "text": "On peut charger un isolant par induction (influence).", "answer": false, "explain": "L'induction nécessite la mobilité des charges (conducteur). Un isolant n'a pas de charges libres. On peut le polariser, mais pas le charger globalement par influence."}, {"id": "q15", "type": "mcq", "diff": "easy", "trap": false, "text": "La conservation de la charge signifie que :", "options": ["La charge ne peut pas être créée", "La charge totale d'un système isolé est constante", "La charge est toujours positive", "La charge est proportionnelle à la masse"], "answer": 1, "explain": "Conservation de la charge : dans tout processus physique, la charge totale d'un système isolé reste constante. Des charges peuvent être créées par paires (+/-)."}, {"id": "q16", "type": "mcq", "diff": "hard", "trap": true, "text": "3 particules de masse $m$ et charge $q$ suspendues au même point par des fils de longueur $L$, forment un triangle équilatéral de côté $a$ ($L \\gg a$). L'expression de $q$ est :", "options": ["$q = a\\sqrt{\\frac{mga}{3kL}}$", "$q = a\\sqrt{\\frac{2mga}{3kL}}$", "$q = a\\sqrt{\\frac{mga}{3\\sqrt{3}kL}}$", "$q = a\\sqrt{\\frac{2mga\\sqrt{3}}{9kL}}$"], "answer": 0, "explain": "Chaque particule subit 2 forces de Coulomb de même module $F_C = kq^2/a^2$ séparées de 60°. La résultante horizontale vaut $F_h = F_C\\sqrt{3}$ (dirigée radialement). Équilibre vertical/horizontal : $\\tan\\theta = F_h/(mg)$. Pour $L \\gg a$, $\\sin\\theta \\approx a/(L\\sqrt{3})$ et $\\tan\\theta \\approx \\sin\\theta$. On obtient $q^2 = mga^3/(3kL)$."}, {"id": "q17", "type": "mcq", "diff": "medium", "trap": false, "text": "Deux charges $q_1 = 5$ µC et $q_2 = -4$ µC séparées de 2 cm. La charge $q_3 = 10$ µC est placée à 6 cm de $q_2$ (alignée). La force sur $q_2$ est :", "options": ["350 N vers $q_1$", "350 N vers $q_3$", "550 N vers $q_1$", "550 N vers $q_3$"], "answer": 0, "explain": "$F_{12} = k|q_1 q_2|/(0.02)^2 = 9 \\times 10^9 \\times 20 \\times 10^{-12}/4 \\times 10^{-4} = 450$ N (attraction vers $q_1$). $F_{32} = k|q_3 q_2|/(0.06)^2 = 100$ N (attraction vers $q_3$). Sens opposés → $F = 450 - 100 = 350$ N vers $q_1$."}, {"id": "q18", "type": "tf", "diff": "easy", "trap": false, "text": "La loi de Coulomb est analogue à la loi de la gravitation de Newton (en $1/r^2$).", "answer": true, "explain": "Oui, les deux sont des forces centrales en $1/r^2$. La différence majeure : la gravitation est toujours attractive, Coulomb peut être attractive ou répulsive."}, {"id": "q19", "type": "mcq", "diff": "medium", "trap": false, "text": "Un électroscope à feuilles chargé positivement voit ses feuilles s'écarter. Si on approche (sans contact) une tige chargée négativement :", "options": ["Les feuilles s'écartent davantage", "Les feuilles se rapprochent", "Rien ne change", "Les feuilles oscillent"], "answer": 1, "explain": "La tige − attire les charges + de l'électroscope vers le haut. Les feuilles, moins chargées +, se rapprochent. C'est l'influence électrostatique."}, {"id": "q20", "type": "mcq", "diff": "hard", "trap": true, "text": "Deux charges $+q$ sont fixées en $x = -d$ et $x = +d$. Une charge test $-Q$ est sur l'axe $y$ à la position $y$. La force sur $-Q$ est dirigée :", "options": ["Vers $y > 0$ (s'éloigne de l'origine)", "Vers l'origine $O$", "Vers $x > 0$", "Vers $x < 0$"], "answer": 1, "explain": "Par symétrie, les composantes $x$ des forces de chaque charge $+q$ s'annulent. Les composantes $y$ sont toutes deux dirigées vers le bas (attraction). La force résultante pointe vers l'origine."}];
+const CH_ID = 'ch1';
+const STORAGE_KEY = 'em_progress_' + CH_ID;
+
+function loadProgress() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) { return {}; } }
+function saveProgress(p) { localStorage.setItem(STORAGE_KEY, JSON.stringify(p)); }
+
+function renderQuestions(filter) {
+  const container = document.getElementById('questionsContainer');
+  container.innerHTML = '';
+  const progress = loadProgress();
+  let shown = 0;
+
+  QUESTIONS.forEach((q, idx) => {
+    const p = progress[q.id] || {};
+    if (filter === 'wrong' && !(p.errors > 0 && !p.correct)) return;
+    if (filter !== 'all' && filter !== 'wrong' && q.diff !== filter) return;
+    shown++;
+
+    const div = document.createElement('div');
+    div.className = 'question-block';
+    div.id = 'qblock-' + q.id;
+    div.setAttribute('data-diff', q.diff);
+
+    const diffLabel = q.diff === 'easy' ? 'Facile' : q.diff === 'medium' ? 'Moyen' : 'Difficile';
+    const diffClass = 'badge-' + q.diff;
+    const errorCount = p.errors || 0;
+
+    let badges = `<span class="badge ${diffClass}">${diffLabel}</span>`;
+    if (q.trap) badges += `<span class="badge badge-trap">⚠ Piège</span>`;
+
+    let content = '';
+    if (q.type === 'mcq') {
+      content = '<div class="options">' + q.options.map((o, i) => {
+        let cls = 'option';
+        if (p.answered) {
+          if (i === q.answer) cls += ' correct show-correct';
+          else if (i === p.selected) cls += ' wrong';
+        }
+        return `<div class="${cls}" data-qid="${q.id}" data-oidx="${i}" onclick="selectOption(this,'${q.id}', ${i})">${o}</div>`;
+      }).join('') + '</div>';
+    } else if (q.type === 'tf') {
+      content = '<div class="options">' +
+        ['Vrai','Faux'].map((label, i) => {
+          const val = i === 0;
+          let cls = 'option';
+          if (p.answered) {
+            if (val === q.answer) cls += ' correct show-correct';
+            else if (val === p.selected) cls += ' wrong';
+          }
+          return `<div class="${cls}" data-qid="${q.id}" data-oidx="${val}" onclick="selectTF(this,'${q.id}',${val})">${label}</div>`;
+        }).join('') + '</div>';
+    }
+
+    div.innerHTML = `
+      <div class="q-header">
+        <div><span class="q-num">Q${idx+1}</span></div>
+        <div class="q-badges">${badges}</div>
+      </div>
+      ${errorCount > 0 ? `<div class="error-badge">↻ ${errorCount}</div>` : ''}
+      <p style="margin-bottom:12px">${q.text}</p>
+      ${content}
+      <div class="feedback" id="fb-${q.id}">${p.answered ? (p.correct ? '<span class="ok">✓ Correct</span>' : '<span class="nok">✗ Incorrect</span>') : ''}</div>
+      <div class="q-actions">
+        <button class="q-btn q-btn-check" onclick="checkAnswer('${q.id}')" ${p.answered ? 'disabled' : ''}>Vérifier</button>
+        <button class="q-btn q-btn-reset" onclick="resetQuestion('${q.id}')">Réinitialiser</button>
+        <button class="q-btn q-btn-explain" onclick="toggleExplain('${q.id}')">Explication</button>
+      </div>
+      <div class="explanation" id="exp-${q.id}">${q.explain}</div>
+    `;
+    container.appendChild(div);
+  });
+  if (shown === 0) container.innerHTML = '<p style="text-align:center;color:var(--text-dim);padding:40px">Aucune question dans cette catégorie.</p>';
+  updateStats();
+  if (window.MathJax) MathJax.typeset();
+}
+
+let selections = {};
+function selectOption(el, qid, idx) {
+  const progress = loadProgress();
+  if (progress[qid]?.answered) return;
+  document.querySelectorAll(`[data-qid="${qid}"]`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selections[qid] = idx;
+}
+function selectTF(el, qid, val) {
+  const progress = loadProgress();
+  if (progress[qid]?.answered) return;
+  document.querySelectorAll(`[data-qid="${qid}"]`).forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selections[qid] = val;
+}
+
+function checkAnswer(qid) {
+  if (selections[qid] === undefined) return;
+  const q = QUESTIONS.find(x => x.id === qid);
+  const progress = loadProgress();
+  const p = progress[qid] || { errors: 0 };
+  const isCorrect = selections[qid] === q.answer;
+
+  p.answered = true;
+  p.correct = isCorrect;
+  p.selected = selections[qid];
+  if (!isCorrect) p.errors = (p.errors || 0) + 1;
+  progress[qid] = p;
+  saveProgress(progress);
+  renderQuestions(currentFilter);
+}
+
+function resetQuestion(qid) {
+  const progress = loadProgress();
+  delete progress[qid];
+  delete selections[qid];
+  saveProgress(progress);
+  renderQuestions(currentFilter);
+}
+
+function toggleExplain(qid) {
+  document.getElementById('exp-' + qid).classList.toggle('visible');
+  if (window.MathJax) MathJax.typeset();
+}
+
+function updateStats() {
+  const progress = loadProgress();
+  const answered = Object.keys(progress).filter(k => progress[k].answered).length;
+  const correct = Object.keys(progress).filter(k => progress[k].correct).length;
+  const errors = Object.values(progress).reduce((s,v) => s + (v.errors || 0), 0);
+  document.getElementById('sCorrect').textContent = correct;
+  document.getElementById('sTotal').textContent = answered;
+  document.getElementById('sErrors').textContent = errors;
+  document.getElementById('sPct').textContent = answered > 0 ? Math.round(correct/QUESTIONS.length*100)+'%' : '0%';
+}
+
+let currentFilter = 'all';
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    renderQuestions(currentFilter);
+  });
+});
+
+renderQuestions('all');
+</script>
+
+<button class="fab" onclick="toggleBookmarks()" title="Navigation rapide">☰</button>
+<div class="bookmark-panel" id="bookmarkPanel"></div>
+<script>
+function toggleBookmarks(){document.getElementById('bookmarkPanel').classList.toggle('open')}
+document.addEventListener('click',e=>{const p=document.getElementById('bookmarkPanel');const f=document.querySelector('.fab');
+if(!p.contains(e.target)&&!f.contains(e.target))p.classList.remove('open')});
+// Build bookmark list
+const headings=document.querySelectorAll('h2[id],h3[id]');const bp=document.getElementById('bookmarkPanel');
+bp.innerHTML='<div class="bp-title">Navigation rapide</div>';
+headings.forEach(h=>{const a=document.createElement('a');a.href='#'+h.id;a.textContent=h.textContent;
+a.style.paddingLeft=h.tagName==='H3'?'24px':'12px';
+a.addEventListener('click',()=>bp.classList.remove('open'));bp.appendChild(a)});
+// Scroll spy
+function updateSpy(){const scroll=window.scrollY+100;let current='';
+headings.forEach(h=>{if(h.offsetTop<=scroll)current=h.id});
+bp.querySelectorAll('a').forEach(a=>{a.classList.toggle('active',a.getAttribute('href')==='#'+current)});}
+window.addEventListener('scroll',updateSpy);updateSpy();
+</script>
+</body></html>

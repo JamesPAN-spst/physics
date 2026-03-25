@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch.6 — Dipôle, Énergie, Condensateurs</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js" async></script>
+<script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},svg:{fontCache:'global'}};</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e14;--card:#111820;--card2:#151d28;--border:#1e2a3a;--text:#c8d6e5;--text-dim:#6b7d93;--heading:#e2e8f0;--accent:#3b82f6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--radius:14px}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.container{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--text-dim);text-decoration:none;font-size:.82rem;margin-bottom:20px;transition:color .2s}.back:hover{color:var(--accent)}
+h1{font-size:1.6rem;font-weight:700;color:var(--heading);margin-bottom:8px}
+.subtitle{color:var(--text-dim);font-size:.85rem;margin-bottom:32px}
+h2{font-size:1.2rem;font-weight:600;color:var(--heading);margin:36px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+h3{font-size:1rem;font-weight:600;color:var(--accent);margin:24px 0 12px}
+p,li{font-size:.88rem;line-height:1.75;margin-bottom:10px}
+ul,ol{padding-left:20px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin:16px 0}
+.card.tip{border-left:3px solid var(--green)}.card.warn{border-left:3px solid var(--amber)}.card.danger{border-left:3px solid var(--red)}.card.beyond{border-left:3px solid #8b5cf6;background:rgba(139,92,246,.05)}
+.card-label{font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.card.tip .card-label{color:var(--green)}.card.warn .card-label{color:var(--amber)}.card.danger .card-label{color:var(--red)}.card.beyond .card-label{color:#8b5cf6}
+.formula-box{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:14px 0;text-align:center;font-size:1.05rem}
+.fab{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--accent);color:#fff;border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(59,130,246,.3);z-index:1000;transition:transform .2s}.fab:hover{transform:scale(1.1)}
+.bookmark-panel{position:fixed;bottom:80px;right:24px;width:280px;max-height:60vh;overflow-y:auto;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;z-index:999;display:none;box-shadow:0 8px 32px rgba(0,0,0,.4)}.bookmark-panel.open{display:block}
+.bookmark-panel a{display:block;padding:8px 12px;color:var(--text);text-decoration:none;font-size:.8rem;border-radius:8px;margin-bottom:2px;transition:background .2s}.bookmark-panel a:hover{background:rgba(59,130,246,.12);color:var(--accent)}
+.bookmark-panel .bp-title{font-size:.7rem;font-weight:600;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="index.html" class="back">← Retour</a>
+<h1>Chapitre 6 — Dipôle, Énergie & Condensateurs</h1>
+<div class="subtitle">Moment dipolaire, Poisson/Laplace, énergie électrostatique, condensateurs</div>
+
+<h2 id="s1">1. Le dipôle électrique</h2>
+<h3>Définition</h3>
+<p>Deux charges $-q$ et $+q$ séparées de $2a$ forment un dipôle. Le moment dipolaire :</p>
+<div class="formula-box">$$\vec{p} = q(2a)\,\hat{u} \qquad |\vec{p}| = 2aq$$</div>
+<p>$\vec{p}$ pointe de la charge $-$ vers la charge $+$. Unité : C·m.</p>
+
+<h3>Potentiel du dipôle (approximation dipolaire $r \gg a$)</h3>
+<div class="formula-box">$$V(r,\theta) = \frac{1}{4\pi\varepsilon_0}\frac{\vec{p}\cdot\hat{r}}{r^2} = \frac{p\cos\theta}{4\pi\varepsilon_0 r^2}$$</div>
+<p>Le potentiel décroît en $1/r^2$ (contre $1/r$ pour une charge ponctuelle).</p>
+
+<h3>Champ du dipôle</h3>
+<div class="formula-box">$$E_r = \frac{p\cos\theta}{2\pi\varepsilon_0 r^3},\quad E_\theta = \frac{p\sin\theta}{4\pi\varepsilon_0 r^3},\quad E_\varphi = 0$$</div>
+<p>Le champ décroît en $1/r^3$.</p>
+
+<div class="card tip">
+<div class="card-label">Développement de Taylor clé</div>
+<p>$\frac{1}{\sqrt{1+x}} \approx 1 - \frac{x}{2}$ et $\frac{1}{\sqrt{1-x}} \approx 1 + \frac{x}{2}$ pour $x \ll 1$. Utilisé pour $1/r_+ - 1/r_-$ dans l'approximation dipolaire.</p>
+</div>
+
+<h2 id="s2">2. Molécule d'eau — TD6 ex.6</h2>
+<p>Triangle isocèle, O au sommet (charge $-2q$), deux H (charge $+q$ chacun), côté $a$, demi-angle $\alpha$.</p>
+<div class="formula-box">$$\vec{P} = 2qa\cos\alpha\;\vec{u}_x$$</div>
+<p>Le moment dipolaire de H₂O vaut environ $6{,}2 \times 10^{-30}$ C·m.</p>
+
+<h2 id="s3">3. Force et couple sur un dipôle</h2>
+<p>Dans un champ uniforme $\vec{E}$ :</p>
+<ul>
+<li>Force résultante : $\vec{F} = \vec{F}_+ + \vec{F}_- = \vec{0}$ (se compensent)</li>
+<li>Couple de torsion : $\vec{\tau} = \vec{p} \times \vec{E}$, $|\tau| = pE\sin\varphi$</li>
+<li>Le couple aligne $\vec{p}$ parallèlement à $\vec{E}$</li>
+</ul>
+
+<h2 id="s4">4. Énergie potentielle du dipôle</h2>
+<div class="formula-box">$$U(\varphi) = -\vec{p}\cdot\vec{E} = -pE\cos\varphi$$</div>
+<ul>
+<li>$\varphi = 0$ ($\vec{p} \parallel \vec{E}$) : $U = -pE$ → minimum (équilibre stable)</li>
+<li>$\varphi = \pi$ ($\vec{p}$ anti-parallèle) : $U = +pE$ → maximum (équilibre instable)</li>
+</ul>
+
+<h2 id="s5">5. Énergie électrostatique</h2>
+<h3>Densité d'énergie</h3>
+<div class="formula-box">$$u_E = \frac{U_E}{\text{Volume}} = \frac{1}{2}\varepsilon_0 E^2$$</div>
+<h3>Énergie totale</h3>
+<div class="formula-box">$$U = \frac{\varepsilon_0}{2}\iiint E^2\,d\tau = \frac{1}{2}\iiint \rho V\,d\tau = \frac{1}{2}\iint \sigma V\,dS$$</div>
+
+<div class="card warn">
+<div class="card-label">TD6 — Énergie d'une sphère chargée ($\sigma$, rayon $R$)</div>
+<p>$U = \frac{Q^2}{8\pi\varepsilon_0 R}$ avec $Q = 4\pi R^2\sigma$. Trois méthodes : (a) $\frac{1}{2}\iint\sigma V\,dS$, (b) $\frac{\varepsilon_0}{2}\int E^2 d\tau$, (c) assemblage par couches.</p>
+</div>
+
+<div class="card warn">
+<div class="card-label">TD6 — Énergie d'une boule chargée ($\rho$ uniforme, rayon $R$)</div>
+<p>$U = \frac{3Q^2}{20\pi\varepsilon_0 R}$ avec $Q = \frac{4}{3}\pi R^3\rho$. Le potentiel intérieur est $V_{int} = \frac{\rho}{6\varepsilon_0}(3R^2 - r^2)$.</p>
+</div>
+
+<h2 id="s6">6. Condensateurs</h2>
+<h3>Définition</h3>
+<p>Deux conducteurs chargés $+Q$ et $-Q$. Coefficient de capacité :</p>
+<div class="formula-box">$$Q = C|\Delta V| \qquad [C] = \text{Farad (F)} = \text{C/V}$$</div>
+
+<h3>Condensateur plan</h3>
+<div class="formula-box">$$E = \frac{\sigma}{\varepsilon_0}, \quad |\Delta V| = Ed, \quad \boxed{C = \frac{\varepsilon_0 A}{d}}$$</div>
+
+<h3>Condensateur cylindrique (rayons $a$ et $b$, longueur $L$)</h3>
+<div class="formula-box">$$\boxed{C = \frac{2\pi\varepsilon_0 L}{\ln(b/a)}}$$</div>
+
+<h3>Énergie stockée</h3>
+<div class="formula-box">$$U_E = \frac{1}{2}\frac{Q^2}{C} = \frac{1}{2}Q|\Delta V| = \frac{1}{2}C|\Delta V|^2$$</div>
+
+<div class="card beyond">
+<div class="card-label">TD6 ex.2 — Laplace avec conditions aux limites</div>
+<p>En l'absence de charges et $V = V(r)$ : $\nabla^2 V = 0$ en sphériques donne $\frac{1}{r^2}\frac{d}{dr}(r^2\frac{dV}{dr}) = 0$, soit $V(r) = -A/r + B$. Avec $V(\infty) = 0$ et $\partial_r V|_{R} = -V_0/R$ : $V(r) = V_0 R/r$.</p>
+</div>
+
+<h2 id="s7">7. Potentiel d'un fil infini</h2>
+<p>Le champ d'un fil infini ($\lambda$) est $\vec{E} = \frac{2\lambda}{4\pi\varepsilon_0}\frac{1}{x}\vec{u}_x$. Le potentiel :</p>
+<div class="formula-box">$$V(x) = -\frac{\lambda}{2\pi\varepsilon_0}\ln\frac{x}{x_0}$$</div>
+<p>On ne peut pas prendre la référence à l'infini (divergence logarithmique).</p>
+
+<h2 id="s8">8. Dipôle cylindrique — TD6 ex.8</h2>
+<p>Deux fils $+\lambda$ et $-\lambda$ en $x = \pm d/2$. En approximation dipolaire ($r \gg d$, $P = \lambda d$) :</p>
+<div class="formula-box">$$V(r,\theta) = \frac{P\cos\theta}{2\pi\varepsilon_0 r}$$</div>
+
+</div>
+<button class="fab" onclick="document.querySelector('.bookmark-panel').classList.toggle('open')">☰</button>
+<div class="bookmark-panel">
+<div class="bp-title">Navigation</div>
+<a href="#s1">1. Dipôle électrique</a>
+<a href="#s2">2. Molécule d'eau</a>
+<a href="#s3">3. Force & couple</a>
+<a href="#s4">4. Énergie du dipôle</a>
+<a href="#s5">5. Énergie électrostatique</a>
+<a href="#s6">6. Condensateurs</a>
+<a href="#s7">7. Potentiel fil infini</a>
+<a href="#s8">8. Dipôle cylindrique</a>
+</div>
+</body></html>
